@@ -306,6 +306,9 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .dhab button.on i{background:#fff;color:var(--accent);box-shadow:none;animation:pop .45s}
 .dhab small{font-size:12px;opacity:.85}
 .lnk{color:var(--accent);font-weight:500;text-decoration:underline}
+.gotoday{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:50;display:flex;align-items:center;gap:6px;padding:12px 20px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--warm));color:#fff;font-weight:700;font-size:16px;box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 40%,transparent);animation:popin .35s cubic-bezier(.3,1.6,.5,1);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.gotoday[hidden]{display:none}.gotoday:hover{transform:translateY(-2px) scale(1.05)}
+@keyframes popin{from{opacity:0;transform:translateY(20px) scale(.8)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -723,6 +726,11 @@ if(a==='fbin'){bk.msg='';SY.fb.signIn().catch(function(err){bk.msg=err&&err.code
 else if(a==='fbout'){if(Object.keys(SY.pending).length){bk.msg='Still saving your last changes. Try again in a few seconds.';render();return}
 SY.fb.signOut().then(function(){clearLocal();try{localStorage.removeItem('planner_owner')}catch(e){}bk.msg='Signed out. Your planner is safe in your Google account.';render()})}});
 startSync();
+/* ---------- Back to today button ---------- */
+(function(){var tb=document.createElement('button');tb.id='gotoday';tb.className='gotoday';tb.dataset.act='gotoday';tb.hidden=true;tb.innerHTML='<span>📍</span> Today';tb.setAttribute('aria-label','Go back to today');document.body.appendChild(tb)})();
+function wkStart(d){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return key(m)}
+var _rnd=render;render=function(){_rnd();var off=tab==='today'?key(sel)!==key(today):tab==='week'?wkStart(sel)!==wkStart(today):tab==='cal'?(cal.getFullYear()!==today.getFullYear()||cal.getMonth()!==today.getMonth()):false;var b=$('#gotoday');if(b)b.hidden=!off};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act=gotoday]');if(!b)return;sel=new Date(today);cal=new Date(today.getFullYear(),today.getMonth(),1)},true);
 /* ---------- Goal bar + day habits ---------- */
 function goalCard(g){var p=g.p||0,seg='';for(var i=1;i<=10;i++)seg+=`<button class='${p>=i*10?'on':''}' style='--i:${i-1}' data-act='gset' data-id='${g.id}' data-n='${p===i*10?i*10-10:i*10}' aria-label='Set to ${i*10}%'></button>`;
 return `<div class='card goal${p>=100?' won':''}'><div class='row'><input type='text' class='gname' data-gname='${g.id}' value='${esc(g.n)}' aria-label='Goal name'><button class='x' data-act='delgoal' data-id='${g.id}' aria-label='Delete goal'>×</button></div><div class='gbar'>${seg}</div><div class='gctl'><button class='pm' data-act='gstep' data-id='${g.id}' data-n='-5' aria-label='Less'>−</button><b>${p}%</b><button class='pm' data-act='gstep' data-id='${g.id}' data-n='5' aria-label='More'>+</button><span class='gmsg'>${p>=100?'🎉 You did it!':p>=75?'🔥 Almost there!':p>=50?'💪 Halfway!':p>0?'🌱 Good start!':'Tap the bar to begin'}</span></div></div>`}
