@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My Yearly Planner</title>
+<meta name="claude:search" content="A personal yearly planner with a year-at-a-glance calendar, yearly goals and monthly focus, plus daily to-dos, a week view, a month calendar and a goal, habit and water tracker. Data syncs between your devices and can be backed up to a file or restored. Soft violet look with gentle animations. Similar to a day planner, annual planner or bullet journal app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2FB;--surface:#fff;--ink:#241C3A;--muted:#6B6482;--line:#E2DDF0;--accent:#6D4AFF;--accent-ink:#fff;--good:#12A594;--warm:#FF7A59;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17132A;--surface:#211B3A;--ink:#F1EEFF;--muted:#A59EC2;--line:#352D57;--accent:#9B83FF;--accent-ink:#17132A;--good:#3CD3BF;--warm:#FF9272}}
+:root[data-theme="dark"]{--bg:#17132A;--surface:#211B3A;--ink:#F1EEFF;--muted:#A59EC2;--line:#352D57;--accent:#9B83FF;--accent-ink:#17132A;--good:#3CD3BF;--warm:#FF9272}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:17px}
+.muted{color:var(--muted)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin:16px 0 20px;background:var(--surface);padding:5px;border-radius:14px;border:1px solid var(--line)}
+.tabs button{flex:1;padding:9px 6px;border-radius:10px;font-weight:500;color:var(--muted);transition:background .25s,color .25s}
+.tabs button.on{background:var(--accent);color:var(--accent-ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:14px}
+.week button{padding:8px 0;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;transition:transform .2s,background .2s}
+.week button b{font-size:17px;font-family:"Bricolage Grotesque",sans-serif}
+.week button.on{background:var(--accent);color:var(--accent-ink);transform:translateY(-3px)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--warm);opacity:0}.has .dot{opacity:1}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ring{width:84px;height:84px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+#rbar{stroke:var(--accent);stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),stroke .4s}
+#rbar.full{stroke:var(--good)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font:700 16px "Bricolage Grotesque",sans-serif}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+input[type=text],input[type=time]{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.add input[type=text]{flex:1 1 180px;min-width:0}
+.btn{padding:10px 16px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:500;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.task{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.chk{width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);flex:none;display:grid;place-items:center;transition:background .25s}
+.chk svg{width:14px;height:14px;stroke:var(--accent-ink);stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s .05s}
+.done .chk{background:var(--accent)}.done .chk svg{stroke-dashoffset:0}
+.pop .chk{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.35)}}
+.task .t{flex:1;min-width:0;overflow-wrap:anywhere;transition:color .3s}
+.done .t{color:var(--muted);text-decoration:line-through}
+.time{font-size:13px;color:var(--muted)}
+.x{color:var(--muted);font-size:20px;line-height:1;padding:4px 8px}
+.empty{color:var(--muted);padding:8px 0}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .w{font-size:12px;color:var(--muted);padding:4px 0}
+.grid button{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .2s}
+.grid button:hover{background:var(--bg)}
+.grid .td{outline:2px solid var(--accent);outline-offset:-2px}
+.grid .on{background:var(--accent);color:var(--accent-ink)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.days{display:flex;gap:6px;margin-top:10px}
+.days button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);font-size:12px;color:var(--muted);transition:background .25s,transform .2s}
+.days button.on{background:var(--good);border-color:var(--good);color:var(--accent-ink);transform:scale(1.08)}
+.streak{font-size:13px;color:var(--warm);font-weight:500}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:6px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.water-card{display:flex;gap:18px;align-items:center}
+.cup{--w:#3BA7FF;width:104px;height:132px;flex:none;border:3px solid var(--w);border-radius:6px 6px 24px 24px;position:relative;overflow:hidden;background:var(--bg)}
+.water{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--w);transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.water::before{content:"";position:absolute;left:-50%;top:-12px;width:200%;height:26px;background:var(--w);border-radius:45%;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-14%)}to{transform:translateX(14%)}}
+.cup.full{animation:cheer .7s 1.5s}
+@keyframes cheer{40%{transform:scale(1.1) rotate(-3deg)}70%{transform:scale(1.05) rotate(3deg)}}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.stage{--w:#3BA7FF;--sh:150px;--sy:170px;position:relative;width:184px;height:206px;flex:none}
+.blob{position:absolute;inset:-6px -4px 0 -14px;width:calc(100% + 18px);height:calc(100% + 6px);z-index:0;animation:blobby 9s ease-in-out infinite alternate}
+.blob .b1{fill:#BDF3E2}.blob .b2{fill:#FFD6E0}.blob circle{fill:#5FD3B4}
+:root[data-theme="dark"] .blob .b1{fill:#1F5B50}:root[data-theme="dark"] .blob .b2{fill:#5A2D44}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blob .b1{fill:#1F5B50}:root:not([data-theme="light"]) .blob .b2{fill:#5A2D44}}
+@keyframes blobby{to{transform:rotate(6deg) scale(1.04)}}
+.stage .cup{position:absolute;left:10px;bottom:4px;z-index:2;background:#EEF8FF;border-radius:6px 6px 28px 28px}
+.face{position:absolute;left:50%;top:50%;width:64px;margin:-14px 0 0 -32px;z-index:2;overflow:visible;animation:bob 2.4s ease-in-out infinite}
+.face *{stroke:#183153;stroke-width:3.4;stroke-linecap:round;fill:none;transition:opacity .3s}
+.face .ey{fill:#183153;stroke:none}.face .mo{fill:#E5485A}.face .bl{fill:#FF8FAB;stroke:none;opacity:0}
+.face>*{opacity:0}
+.cup[data-m="0"] .s0,.cup[data-m="1"] .s1,.cup[data-m="2"] .s1,.cup[data-m="3"] .s3{opacity:1}
+.cup[data-m="1"] .m1,.cup[data-m="2"] .m2,.cup[data-m="0"] .m0{opacity:1}
+.cup[data-m="2"] .bl,.cup[data-m="3"] .bl{opacity:.8}
+.cup[data-m="0"] .water::before{opacity:0}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.zz{position:absolute;right:12px;top:10px;font:700 14px "Bricolage Grotesque",sans-serif;color:#7B8BA8;opacity:0;z-index:3}
+.cup[data-m="0"] .zz{animation:zz 2.6s ease-in-out infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,6px) scale(.7)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-14px) scale(1.1)}}
+.cup.full{animation:cheer .8s 1.4s,hop 2.2s 2.4s ease-in-out infinite}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-6px) rotate(-3deg)}90%{transform:translateY(0) rotate(3deg)}}
+.jug{position:absolute;left:80px;top:-4px;width:70px;height:60px;z-index:4;transform-origin:3px 13px;overflow:visible}
+.jug .gl{fill:#F4FBFF;stroke:#183153;stroke-width:2.6;stroke-linejoin:round}.jug .wt{fill:#7CC4FF}.jug .hd{fill:none;stroke:#183153;stroke-width:2.6}.jug .sh{fill:#fff;opacity:.8}
+.stream{position:absolute;left:80px;top:10px;width:6px;height:0;background:var(--w);border-radius:3px;opacity:0;z-index:3}
+.splash{position:absolute;left:69px;top:var(--sy);width:28px;height:10px;z-index:3;pointer-events:none}
+.splash i{position:absolute;left:11px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--w);opacity:0}
+.spark{position:absolute;inset:0;z-index:1;pointer-events:none}
+.spark i{position:absolute;width:10px;height:10px;opacity:0;background:#FFC845;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.spark i:nth-child(1){left:0;top:40px}.spark i:nth-child(2){left:120px;top:96px}.spark i:nth-child(3){left:4px;top:150px}.spark i:nth-child(4){left:126px;top:168px}
+.stage.done .spark i{animation:twinkle 1.6s ease-in-out infinite}.stage.done .spark i:nth-child(2n){animation-delay:.8s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+.stage.pour .jug{animation:tip 1.7s ease-in-out}
+.stage.pour .stream{animation:flow 1.7s linear}
+.stage.pour .water{transition-delay:.65s}
+.stage.pour .splash i{animation:drop .6s .55s ease-out 2}
+.stage.pour .splash i:nth-child(1){--dx:-14px}.stage.pour .splash i:nth-child(2){--dx:-5px;animation-delay:.62s}.stage.pour .splash i:nth-child(3){--dx:6px;animation-delay:.58s}.stage.pour .splash i:nth-child(4){--dx:15px;animation-delay:.66s}
+@keyframes drop{0%{opacity:1;transform:none}60%{opacity:1;transform:translate(var(--dx),-16px) scale(.8)}100%{opacity:0;transform:translate(calc(var(--dx)*1.4),2px) scale(.4)}}
+@keyframes tip{0%{transform:none}25%,70%{transform:rotate(-42deg)}100%{transform:none}}
+@keyframes flow{0%,22%{height:0;opacity:1}34%,70%{height:var(--sh);opacity:1}84%{height:var(--sh);opacity:0}100%{height:0;opacity:0}}
+.wside{display:flex;flex-direction:column;gap:10px;min-width:0}
+.days{flex-wrap:wrap}.days button.meal{width:auto;padding:0 12px;border-radius:17px}.days .mood{font-size:18px}
+.hr{display:flex;align-items:center;gap:10px;padding:3px 0}.hr span{width:52px;font-size:13px;color:var(--muted);flex:none}.hr input{flex:1;min-width:0}
+textarea,input[type=date]{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:inherit;color:inherit}
+textarea{width:100%;resize:vertical}
+#wtop input,#mpri input,#notes input{display:block;width:100%;margin-bottom:8px}
+.must{display:flex;align-items:center;gap:6px;font-size:14px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:14px}
+.wbox{text-align:left;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:3px;font-size:13px;min-height:92px;overflow:hidden;transition:transform .2s}
+.wbox:hover{transform:translateY(-2px)}.wbox.td{border:2px solid var(--accent)}
+.wbox b{font:700 15px 'Bricolage Grotesque',sans-serif}.wbox span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wbox .dn{text-decoration:line-through;color:var(--muted)}.wbox em{color:var(--muted);font-style:normal}
+.grid button.key{box-shadow:inset 0 -3px 0 var(--warm)}
+.scroll{overflow-x:auto}.mh{border-collapse:collapse;font-size:12px}.mh th{font-weight:500;color:var(--muted);padding:2px 4px;text-align:left;white-space:nowrap}.mh th:first-child{position:sticky;left:0;background:var(--surface)}
+.mh td button{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);transition:background .2s}.mh td button.on{background:var(--good);border-color:var(--good)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sync{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);white-space:nowrap}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--muted)}.sync.ok i{background:var(--good)}.sync.busy i{background:var(--warm)}
+.ystats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.ystats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.ystats b{display:block;font:700 22px "Bricolage Grotesque",sans-serif;color:var(--accent)}.ystats span{font-size:12px;color:var(--muted)}
+@media(max-width:420px){.ystats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:14px}
+.ym{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.ym.cur{border:2px solid var(--accent)}
+.ym>button{font:700 15px "Bricolage Grotesque",sans-serif;padding:2px 0 6px;color:var(--ink)}
+.ym>button:hover{color:var(--accent)}
+.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center;font-size:11px}
+.mini .w{color:var(--muted)}
+.mini button{aspect-ratio:1;border-radius:6px;font-size:11px;padding:0;line-height:1}
+.mini button:hover{background:var(--bg)}
+.mini .has{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.mini .all{background:color-mix(in srgb,var(--good) 30%,transparent)}
+.mini .key{box-shadow:inset 0 -2px 0 var(--warm)}
+.mini .td{outline:2px solid var(--accent);outline-offset:-2px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:-4px 0 14px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.foc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 12px}
+.foc label{display:flex;align-items:center;gap:8px;font-size:14px}.foc label span{width:34px;color:var(--muted);flex:none}.foc input{flex:1;min-width:0}
+#yword{width:100%;font:700 20px "Bricolage Grotesque",sans-serif;margin-top:8px}
+.note{font-size:14px;color:var(--muted);margin:6px 0 10px}
+.confirm{border:2px solid var(--warm)}
+#bkmsg:empty{display:none}
+#bktxt{font-size:13px;margin-top:8px}
+#bkin{width:100%;max-width:100%;font-size:14px}
+@media(max-width:380px){main{padding:16px 12px 40px}.tabs{gap:2px;padding:4px}.tabs button{padding:9px 2px;font-size:14px}h1{font-size:24px}.sync{padding:8px 10px}.card{padding:14px}.ystats b{font-size:19px}}
+.wdots{display:flex;flex-wrap:wrap;gap:4px}.wdots i{width:14px;height:18px;border:2px solid #3BA7FF;border-radius:2px 2px 5px 5px;transition:background .3s}.wdots i.on{background:#3BA7FF}
+@media(max-width:420px){.water-card{flex-direction:column;align-items:flex-start}}
+section[hidden]{display:none}
+section:not([hidden]){animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>My Planner</h1><button class="sync" id="sync" data-act="tab" data-v="backup" aria-label="Backup and sync"><i></i><span id="synctxt">This device</span></button></div>
+<div class="tabs" role="tablist">
+<button data-act="tab" data-v="today">Day</button>
+<button data-act="tab" data-v="week">Week</button>
+<button data-act="tab" data-v="cal">Month</button>
+<button data-act="tab" data-v="year">Year</button>
+<button data-act="tab" data-v="goals">Goals</button>
+</div>
+
+<section id="v-today">
+<div class="week" id="week"></div>
+<div class="card head">
+<div><h2 id="title"></h2><div class="muted" id="sub"></div></div>
+<div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" stroke="var(--line)"/><circle id="rbar" cx="42" cy="42" r="34"/></svg><span id="rtxt">0%</span></div>
+</div>
+<div class="card">
+<div class="add"><input type="text" id="tin" placeholder="Add a task for this day" aria-label="Task"><input type="time" id="tt" aria-label="Time"><label class='must'><input type='checkbox' id='tm'> Must-do</label><button class="btn" data-act="addtask">Add task</button></div>
+</div>
+<div class="card" id="list"></div>
+<div class='card'><h3>Hourly schedule</h3><div id='hours'></div></div>
+<div class='card' id='well'></div>
+<div class='card' id='notes'></div>
+<div id='wwater'></div>
+</section>
+
+<section id='v-week' hidden>
+<div class='cal-head'><button class='btn' data-act='shiftwk' data-n='-7' aria-label='Previous week'>‹</button><h2 id='wtitle'></h2><button class='btn' data-act='shiftwk' data-n='7' aria-label='Next week'>›</button></div>
+<div class='card'><h3>Weekly top 3</h3><div id='wtop'></div></div>
+<div class='wgrid' id='wgrid'></div>
+<div class='card'><h3>Running to-do list</h3><div class='add'><input type='text' id='wi' placeholder='Add to this week' aria-label='Weekly to-do'><button class='btn' data-act='addwi'>Add</button></div><div id='wl'></div></div>
+<div class='card'><h3>Next week &amp; notes</h3><textarea id='wn' data-wk='notes' rows='4' aria-label='Next week and notes'></textarea></div>
+</section>
+
+<section id="v-cal" hidden>
+<div class="card">
+<div class="cal-head"><button class="btn" data-act="cal" data-n="-1" aria-label="Previous month">‹</button><h2 id="mtitle"></h2><button class="btn" data-act="cal" data-n="1" aria-label="Next month">›</button></div>
+<div class="grid" id="grid"></div>
+</div>
+<p class='muted'>Tap a day to plan it.</p>
+<div class='card'><h3>Key dates &amp; bills</h3><div class='add'><input type='date' id='kd' aria-label='Date'><input type='text' id='kt' placeholder='Rent due, birthday…' aria-label='Label'><button class='btn' data-act='addkey'>Add</button></div><div id='keys'></div></div>
+<div class='card'><h3>Top priorities this month</h3><div id='mpri'></div></div>
+<div class='card'><h3>Monthly checklist</h3><div class='add'><input type='text' id='mi' placeholder='Add a checklist item' aria-label='Checklist item'><button class='btn' data-act='addmi'>Add</button></div><div id='mlist'></div></div>
+<div class='card'><h3>Habit tracker</h3><div class='scroll' id='mhab'></div></div>
+</section>
+
+<section id="v-year" hidden>
+<div class="cal-head"><button class="btn" data-act="yr" data-n="-1" aria-label="Previous year">‹</button><h2 id="ytitle"></h2><button class="btn" data-act="yr" data-n="1" aria-label="Next year">›</button></div>
+<div class="card"><h3>Word of the year</h3><input type="text" id="yword" data-yr="word" placeholder="Growth, calm, focus…" aria-label="Word of the year"></div>
+<div class="ystats" id="ystats"></div>
+<div class="yr" id="yr"></div>
+<div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 18%,transparent)"></i>Tasks planned</span><span><i style="background:color-mix(in srgb,var(--good) 30%,transparent)"></i>All tasks done</span><span><i style="box-shadow:inset 0 -2px 0 var(--warm)"></i>Key date</span><span>Tap a day to plan it, or a month name to open it.</span></div>
+<div class="card"><h3>Goals for the year</h3><div class="add"><input type="text" id="yi" placeholder="Read 24 books, save for a trip…" aria-label="Yearly goal"><button class="btn" data-act="addyi">Add</button></div><div id="ylist"></div></div>
+<div class="card"><h3>Monthly focus</h3><p class="note">One theme or big thing for each month.</p><div class="foc" id="yfoc"></div></div>
+</section>
+
+<section id="v-backup" hidden>
+<h2>Backup &amp; sync</h2>
+<div class="card"><h3 id="bkstat"></h3><p class="note" id="bknote"></p></div>
+<div class="card confirm" id="bkconfirm" hidden></div>
+<div class="card"><h3>Save a backup</h3><p class="note">Keep a copy of everything: tasks, habits, goals, water, notes and plans.</p><div class="add"><button class="btn" data-act="bkfile" id="bkfile" hidden>Save backup file</button><button class="btn ghost" data-act="bkcopy">Copy backup text</button></div><p class="note" id="bkmsg" role="status"></p><textarea id="bktxt" rows="4" readonly hidden aria-label="Backup text"></textarea></div>
+<div class="card"><h3>Restore a backup</h3><p class="note">Pick a backup file, or paste backup text. You will be asked before anything is replaced.</p><div class="add"><input type="file" id="bkin" accept=".json,.txt,application/json,text/plain" aria-label="Backup file"></div><textarea id="bkpaste" rows="3" placeholder="Or paste backup text here" aria-label="Paste backup text" style="margin-top:10px"></textarea><div class="add" style="margin-top:8px"><button class="btn ghost" data-act="bkpaste">Restore pasted text</button></div></div>
+<p><button class="btn ghost" data-act="tab" data-v="today">Back to planner</button></p>
+</section>
+
+<section id="v-goals" hidden>
+<h2>Water</h2>
+<div class="card water-card"><div class="stage" id="stage"><svg class="blob" viewBox="0 0 200 210" aria-hidden="true"><path class="b2" d="M150 12c22 4 40 22 36 44s-26 28-44 20-24-26-18-42 12-24 26-22z"/><path class="b1" d="M44 40C80 10 150 30 170 74s16 98-22 120-104 16-128-24S8 70 44 40z"/><circle cx="28" cy="60" r="3"/><circle cx="168" cy="140" r="2.5"/><circle cx="60" cy="22" r="2"/><circle cx="182" cy="96" r="2"/></svg><div class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cup" id="cup" data-m="0"><div class="water" id="wat"></div><svg class="face" viewBox="0 0 64 36" aria-hidden="true"><path class="s0" d="M10 12q5 4 10 0M44 12q5 4 10 0"/><circle class="s1 ey" cx="15" cy="11" r="4"/><circle class="s1 ey" cx="49" cy="11" r="4"/><path class="s3" d="M9 13q6-9 12 0M43 13q6-9 12 0"/><ellipse class="bl" cx="6" cy="22" rx="5" ry="3"/><ellipse class="bl" cx="58" cy="22" rx="5" ry="3"/><path class="m0" d="M28 24h8"/><path class="m1" d="M26 21q6 5 12 0"/><path class="m2" d="M24 20q8 9 16 0"/><path class="s3 mo" d="M22 19q10 1 20 0q-2 13-10 13t-10-13z"/></svg><span class="zz">z</span></div><svg class="jug" viewBox="0 0 84 72" aria-hidden="true"><path class="hd" d="M66 18c14-2 18 10 14 20s-10 14-16 14"/><path class="gl" d="M4 16 16 8h44c4 0 6 4 6 8l-4 46c0 5-4 8-9 8H25c-5 0-9-3-9-8L14 24z"/><path class="wt" d="M15 34h50l-3 28c0 4-3 6-7 6H26c-4 0-7-2-8-6z"/><path class="sh" d="M22 22h5l-1 30h-4z"/></svg><div class="stream"></div><div class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="wside"><h3 id="wtxt"></h3><div class="wdots" id="wdots" aria-hidden="true"></div><div class="muted" id="wsub"></div><div class="add"><button class="btn" data-act="drink" data-n="1">I drank water</button><button class="btn ghost" data-act="drink" data-n="-1">Undo</button></div><div class="muted">Daily goal: <button class="x" data-act="wgoal" data-n="-1" aria-label="Lower goal">−</button><b id="wg"></b><button class="x" data-act="wgoal" data-n="1" aria-label="Raise goal">+</button> glasses</div></div></div>
+<h2 style="margin-top:22px">Habits</h2>
+<div class="card"><div class="add"><input type="text" id="hin" placeholder="New habit, like “Drink water”" aria-label="Habit"><button class="btn" data-act="addhabit">Add habit</button></div></div>
+<div id="habits"></div>
+<h2 style="margin-top:22px">Goals</h2>
+<div class="card"><div class="add"><input type="text" id="gin" placeholder="New goal, like “Finish CMA syllabus”" aria-label="Goal"><button class="btn" data-act="addgoal">Add goal</button></div></div>
+<div id="goals"></div>
+</section>
+</main>
+<script>
+var $=function(s){return document.querySelector(s)};
+var S=null;try{S=JSON.parse(localStorage.getItem("planner")||"null")}catch(e){}
+S=S||{tasks:{},habits:[],goals:[]};
+S.water=S.water||{};S.wg=S.wg||8;
+function save(){try{localStorage.setItem("planner",JSON.stringify(S))}catch(e){}afterSave()}
+function pad(n){return String(n).padStart(2,"0")}
+function key(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(k){var p=k.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+var today=new Date(),sel=new Date(),cal=new Date(today.getFullYear(),today.getMonth(),1),tab="today",popId=null;
+var WD=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+function tasksOf(k){return S.tasks[k]||[]}
+
+function render(){
+["today","week","cal","year","goals","backup"].forEach(function(v){$("#v-"+v).hidden=v!==tab});
+document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===tab)});
+if(tab==="today")renderToday();else if(tab==="week")renderWeek();else if(tab==="cal")renderCal();else if(tab==="year")renderYear();else if(tab==="backup")renderBackup();else renderGoals();
+renderSync();
+}
+
+function renderToday(){
+var sk=key(sel),start=new Date(sel);start.setDate(sel.getDate()-((sel.getDay()+6)%7));
+var w="";
+for(var i=0;i<7;i++){var d=new Date(start);d.setDate(start.getDate()+i);var k=key(d);
+w+='<button data-act="day" data-d="'+k+'" class="'+(k===sk?"on ":"")+(tasksOf(k).length?"has":"")+'"><span>'+WD[i]+'</span><b>'+d.getDate()+'</b><span class="dot"></span></button>'}
+$("#week").innerHTML=w;
+$("#title").textContent=key(sel)===key(today)?"Today":sel.toLocaleDateString(undefined,{weekday:"long"});
+$("#sub").textContent=sel.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+var t=tasksOf(sk).slice().sort(function(a,b){return (a.time||"99:99")<(b.time||"99:99")?-1:1});
+var done=t.filter(function(x){return x.done}).length,pct=t.length?Math.round(done/t.length*100):0;
+$("#rbar").style.strokeDashoffset=213.6*(1-pct/100);
+$("#rbar").classList.toggle("full",t.length>0&&done===t.length);
+$("#rtxt").textContent=pct+"%";
+$("#list").innerHTML=t.length?t.map(function(x){
+return '<div class="task'+(x.done?" done":"")+(x.id===popId?" pop":"")+'"><button class="chk" data-act="toggle" data-id="'+x.id+'" aria-label="Mark done"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button><span class="t">'+esc(x.t)+'</span>'+(x.time?'<span class="time">'+x.time+'</span>':"")+'<button class="x" data-act="deltask" data-id="'+x.id+'" aria-label="Delete task">×</button></div>'}).join(""):'<div class="empty">Nothing planned for this day. Add your first task above.</div>';
+popId=null;
+}
+
+function renderCal(){
+$("#mtitle").textContent=cal.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+var h=WD.map(function(d){return '<div class="w">'+d[0]+'</div>'}).join("");
+var first=(cal.getDay()+6)%7,n=new Date(cal.getFullYear(),cal.getMonth()+1,0).getDate(),i;
+for(i=0;i<first;i++)h+="<div></div>";
+for(i=1;i<=n;i++){var d=new Date(cal.getFullYear(),cal.getMonth(),i),k=key(d),c=tasksOf(k).length;
+h+='<button data-act="day" data-d="'+k+'" data-go="1" class="'+(k===key(today)?"td ":"")+(k===key(sel)?"on":"")+'">'+i+'<span class="dot" style="opacity:'+(c?1:0)+'"></span></button>'}
+$("#grid").innerHTML=h;
+}
+
+function streak(h){var d=new Date(today);if(!h.days[key(d)])d.setDate(d.getDate()-1);var n=0;while(h.days[key(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function startPour(){var s=$("#stage");s.classList.remove("pour");void s.offsetWidth;s.classList.add("pour");clearTimeout(window.pt);window.pt=setTimeout(function(){s.classList.remove("pour")},1700)}
+function renderWater(){var wk=key(sel),isT=wk===key(today),c=S.water[wk]||0,g=S.wg;
+var f=Math.min(c/g,1),sy=206-7-f*126;$("#stage").style.setProperty("--sh",(sy-10)+"px");$("#stage").style.setProperty("--sy",(sy-8)+"px");$("#cup").dataset.m=c>=g?3:f>=.5?2:c>0?1:0;$("#stage").classList.toggle("done",c>=g);
+$("#wdots").innerHTML=Array.from({length:g},function(_,i){return '<i class="'+(i<c?"on":"")+'"></i>'}).join("");
+$("#whead").textContent=isT?"Water today":"Water on "+sel.toLocaleDateString(undefined,{day:"numeric",month:"short"});
+$("#wat").style.height=(Math.min(c/g,1)*100)+"%";
+$("#wtxt").textContent=c+" of "+g+" glasses";
+$("#wsub").textContent=c>=g?"Goal reached! Great job staying hydrated.":(g-c)+(g-c===1?" more glass to go":" more glasses to go")+(isT?" today":"");
+$("#wg").textContent=g;$("#cup").classList.toggle("full",c>=g)}
+function renderGoals(){renderWater();
+$("#habits").innerHTML=S.habits.length?S.habits.map(function(h){
+var b="";for(var i=6;i>=0;i--){var d=new Date(today);d.setDate(d.getDate()-i);var k=key(d);
+b+='<button data-act="hab" data-id="'+h.id+'" data-d="'+k+'" class="'+(h.days[k]?"on":"")+'" aria-label="'+k+'">'+WD[(d.getDay()+6)%7][0]+'</button>'}
+var s=streak(h);
+return '<div class="card"><div class="row"><h3>'+esc(h.n)+'</h3><button class="x" data-act="delhab" data-id="'+h.id+'" aria-label="Delete habit">×</button></div><div class="streak">'+(s?s+(s===1?" day":" days")+" in a row":"Start today")+'</div><div class="days">'+b+'</div></div>'}).join(""):'<p class="empty">No habits yet. Add one above and tick it each day.</p>';
+$("#goals").innerHTML=S.goals.length?S.goals.map(function(g){
+return '<div class="card"><div class="row"><h3>'+esc(g.n)+'</h3><button class="x" data-act="delgoal" data-id="'+g.id+'" aria-label="Delete goal">×</button></div><div class="bar"><i style="width:'+g.p+'%" id="b'+g.id+'"></i></div><div class="muted" id="p'+g.id+'">'+g.p+'% complete</div><input type="range" min="0" max="100" value="'+g.p+'" data-id="'+g.id+'" aria-label="Progress"></div>'}).join(""):'<p class="empty">No goals yet. Add one above and slide to update progress.</p>';
+}
+
+document.addEventListener("click",function(e){
+var b=e.target.closest("[data-act]");if(!b)return;
+var a=b.dataset.act,id=b.dataset.id,k=sel&&key(sel),list;
+if(a==="tab")tab=b.dataset.v;
+else if(a==="day"){sel=parse(b.dataset.d);if(b.dataset.go)tab="today"}
+else if(a==="cal")cal=new Date(cal.getFullYear(),cal.getMonth()+(+b.dataset.n),1);
+else if(a==="addtask"){var v=$("#tin").value.trim();if(!v){$("#tin").focus();return}
+(S.tasks[k]=S.tasks[k]||[]).push({id:uid(),t:v,time:$("#tt").value,done:false,must:$("#tm").checked});$("#tin").value="";$("#tt").value="";$("#tm").checked=false}
+else if(a==="toggle"){tasksOf(k).forEach(function(x){if(x.id===id){x.done=!x.done;if(x.done)popId=id}})}
+else if(a==="deltask")S.tasks[k]=tasksOf(k).filter(function(x){return x.id!==id});
+else if(a==="addhabit"){var h=$("#hin").value.trim();if(!h){$("#hin").focus();return}S.habits.push({id:uid(),n:h,days:{}});$("#hin").value=""}
+else if(a==="hab"){S.habits.forEach(function(x){if(x.id===id){if(x.days[b.dataset.d])delete x.days[b.dataset.d];else x.days[b.dataset.d]=1}})}
+else if(a==="delhab")S.habits=S.habits.filter(function(x){return x.id!==id});
+else if(a==="addgoal"){var g=$("#gin").value.trim();if(!g){$("#gin").focus();return}S.goals.push({id:uid(),n:g,p:0});$("#gin").value=""}
+else if(a==="delgoal")S.goals=S.goals.filter(function(x){return x.id!==id});
+else if(a==="drink"){if(+b.dataset.n>0)startPour();var wk=key(sel);S.water[wk]=Math.max(0,(S.water[wk]||0)+(+b.dataset.n))}
+else if(a==="wgoal")S.wg=Math.min(20,Math.max(1,S.wg+(+b.dataset.n)));
+save();render();
+});
+document.addEventListener("input",function(e){
+if(e.target.type!=="range")return;var id=e.target.dataset.id,v=+e.target.value;
+S.goals.forEach(function(g){if(g.id===id)g.p=v});
+$("#b"+id).style.width=v+"%";$("#p"+id).textContent=v+"% complete";save();
+});
+document.addEventListener("keydown",function(e){
+if(e.key!=="Enter")return;
+var m={tin:"addtask",hin:"addhabit",gin:"addgoal"}[e.target.id];
+if(m){var b=document.querySelector('[data-act="'+m+'"]');if(b)b.click()}
+});
+S.hours=S.hours||{};S.well=S.well||{};S.week=S.week||{};S.month=S.month||{};
+var CK=`<svg viewBox='0 0 16 16'><path d='M3 8.5l3.2 3L13 4.5'/></svg>`;
+function dd(o,k,f){return o[k]=o[k]||f}
+function ymKey(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)}
+function wkKey(d){var m=new Date(d);m.setDate(d.getDate()-((d.getDay()+6)%7));return key(m)}
+function hrd(){return dd(S.hours,key(sel),{})}
+function wd(){return dd(S.well,key(sel),{})}
+function wkd(){return dd(S.week,wkKey(sel),{top:['','',''],todo:[],notes:''})}
+function mnd(){return dd(S.month,ymKey(cal),{pri:['','','','',''],list:[],keys:[]})}
+function addTo(a,i){var v=$(i).value.trim();if(!v){$(i).focus();return 0}a.push({id:uid(),t:v,done:false});$(i).value='';return 1}
+function lrows(a,ta,da){return a.length?a.map(function(x){return `<div class='task${x.done?' done':''}'><button class='chk' data-act='${ta}' data-id='${x.id}' aria-label='Mark done'>${CK}</button><span class='t'>${esc(x.t)}</span><button class='x' data-act='${da}' data-id='${x.id}' aria-label='Delete'>×</button></div>`}).join(''):`<div class='empty'>Nothing here yet.</div>`}
+var wh=$('#v-goals h2');wh.textContent='Water today';wh.id='whead';wh.style.marginTop='22px';$('#wwater').append(wh,$('.water-card'));
+var _rt=renderToday;
+renderToday=function(){var p=popId;_rt();
+var t=tasksOf(key(sel)).slice().sort(function(a,b){return (a.time||'99:99')<(b.time||'99:99')?-1:1});
+function row(x){return `<div class='task${x.done?' done':''}${x.id===p?' pop':''}'><button class='chk' data-act='toggle' data-id='${x.id}' aria-label='Mark done'>${CK}</button><span class='t'>${esc(x.t)}</span>${x.time?`<span class='time'>${x.time}</span>`:''}<button class='x' data-act='deltask' data-id='${x.id}' aria-label='Delete task'>×</button></div>`}
+var m=t.filter(function(x){return x.must}),o=t.filter(function(x){return !x.must});
+$('#list').innerHTML=t.length?(m.length?`<h3>Must-do</h3>${m.map(row).join('')}`:'')+(o.length?`<h3${m.length?` style='margin-top:14px'`:''}>Other tasks</h3>${o.map(row).join('')}`:''):`<div class='empty'>Nothing planned for this day. Add your first task above.</div>`;
+var h=hrd(),s='';for(var i=6;i<=22;i++){var lb=(i%12||12)+(i<12?' AM':' PM');s+=`<label class='hr'><span>${lb}</span><input type='text' data-h='${i}' value='${esc(h[i]||'')}' aria-label='Plan for ${lb}'></label>`}
+$('#hours').innerHTML=s;
+var w=wd(),M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],E=['😞','🙁','😐','🙂','😄'];
+$('#well').innerHTML=`<div class='days'>${M.map(function(x){return `<button class='meal${w[x[0]]?' on':''}' data-act='meal' data-m='${x[0]}'>${x[1]}</button>`}).join('')}</div><div class='add' style='margin-top:12px'><label>Sleep (hours) <input type='text' data-w='sleep' value='${esc(w.sleep||'')}' size='4'></label></div><div class='muted' style='margin-top:12px'>Mood today</div><div class='days'>${E.map(function(e,i){return `<button class='mood${w.mood===i+1?' on':''}' data-act='mood' data-n='${i+1}' aria-label='Mood ${i+1} of 5'>${e}</button>`}).join('')}</div>`;
+$('#notes').innerHTML=`<h3>Brain dump</h3><textarea data-w='note' rows='3' aria-label='Brain dump'>${esc(w.note||'')}</textarea><h3 style='margin-top:12px'>Gratitude or a win</h3><input type='text' data-w='gr' value='${esc(w.gr||'')}' aria-label='Gratitude or win'>`;
+renderWater()};
+function renderWeek(){var st=new Date(sel);st.setDate(sel.getDate()-((sel.getDay()+6)%7));var en=new Date(st);en.setDate(st.getDate()+6);var f={day:'numeric',month:'short'};
+$('#wtitle').textContent=st.toLocaleDateString(undefined,f)+' – '+en.toLocaleDateString(undefined,f);
+var w=wkd(),b='',g='',i;
+for(i=0;i<3;i++)b+=`<input type='text' data-wk='top${i}' value='${esc(w.top[i]||'')}' placeholder='Focus ${i+1}' aria-label='Weekly focus ${i+1}'>`;
+$('#wtop').innerHTML=b;
+for(i=0;i<7;i++){var d=new Date(st);d.setDate(st.getDate()+i);var k=key(d),t=tasksOf(k);
+g+=`<button class='wbox${k===key(today)?' td':''}' data-act='day' data-d='${k}' data-go='1'><b>${WD[i]} ${d.getDate()}</b>${t.slice(0,4).map(function(x){return `<span class='${x.done?'dn':''}'>${esc(x.t)}</span>`}).join('')}${t.length>4?`<em>+${t.length-4} more</em>`:''}${t.length?'':`<em>Free day</em>`}</button>`}
+$('#wgrid').innerHTML=g;$('#wl').innerHTML=lrows(w.todo,'wtog','wdel');$('#wn').value=w.notes||''}
+var _rc=renderCal;
+renderCal=function(){_rc();var m=mnd(),ym=ymKey(cal),n=new Date(cal.getFullYear(),cal.getMonth()+1,0).getDate(),i;
+m.keys.forEach(function(x){var el=document.querySelector(`#grid [data-d='${x.d}']`);if(el)el.classList.add('key')});
+$('#kd').min=ym+'-01';$('#kd').max=ym+'-'+pad(n);if(($('#kd').value||'').slice(0,7)!==ym)$('#kd').value=ym+'-01';
+$('#keys').innerHTML=m.keys.length?m.keys.slice().sort(function(a,b){return a.d<b.d?-1:1}).map(function(x){return `<div class='task'><span class='t'>${esc(x.t)}</span><span class='time'>${parse(x.d).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span><button class='x' data-act='delkey' data-id='${x.id}' aria-label='Delete'>×</button></div>`}).join(''):`<div class='empty'>No key dates or bills yet.</div>`;
+var p='';for(i=0;i<5;i++)p+=`<input type='text' data-mp='${i}' value='${esc(m.pri[i]||'')}' placeholder='Priority ${i+1}${i>2?' (optional)':''}' aria-label='Monthly priority ${i+1}'>`;
+$('#mpri').innerHTML=p;$('#mlist').innerHTML=lrows(m.list,'mtog','mdel');
+if(!S.habits.length){$('#mhab').innerHTML=`<div class='empty'>Add habits in the Goals tab to track them here.</div>`;return}
+var hh='<table class="mh"><tr><th></th>';for(i=1;i<=n;i++)hh+=`<th>${i}</th>`;hh+='</tr>';
+S.habits.forEach(function(h){hh+=`<tr><th>${esc(h.n)}</th>`;for(var j=1;j<=n;j++){var k=ym+'-'+pad(j);hh+=`<td><button data-act='hab' data-id='${h.id}' data-d='${k}' class='${h.days[k]?'on':''}' aria-label='${esc(h.n)} ${k}'></button></td>`}hh+='</tr>'});
+$('#mhab').innerHTML=hh+'</table>'};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,id=b.dataset.id,ch=1,o;
+if(a==='meal'){o=wd();o[b.dataset.m]=o[b.dataset.m]?0:1}
+else if(a==='mood'){o=wd();o.mood=o.mood===+b.dataset.n?0:+b.dataset.n}
+else if(a==='shiftwk')sel.setDate(sel.getDate()+(+b.dataset.n));
+else if(a==='addwi')ch=addTo(wkd().todo,'#wi');
+else if(a==='wtog')wkd().todo.forEach(function(x){if(x.id===id)x.done=!x.done});
+else if(a==='wdel'){o=wkd();o.todo=o.todo.filter(function(x){return x.id!==id})}
+else if(a==='addmi')ch=addTo(mnd().list,'#mi');
+else if(a==='mtog')mnd().list.forEach(function(x){if(x.id===id)x.done=!x.done});
+else if(a==='mdel'){o=mnd();o.list=o.list.filter(function(x){return x.id!==id})}
+else if(a==='addkey'){var d=$('#kd').value,t=$('#kt').value.trim();if(!t||d.slice(0,7)!==ymKey(cal)){$('#kt').focus();return}mnd().keys.push({id:uid(),d:d,t:t});$('#kt').value=''}
+else if(a==='delkey'){o=mnd();o.keys=o.keys.filter(function(x){return x.id!==id})}
+else ch=0;
+if(ch){save();render()}});
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+if(d.h)hrd()[d.h]=t.value;else if(d.w)wd()[d.w]=t.value;else if(d.mp)mnd().pri[+d.mp]=t.value;else if(d.wk){if(d.wk==='notes')wkd().notes=t.value;else wkd().top[+d.wk.slice(3)]=t.value}else return;save()});
+/* ---------- Year view ---------- */
+S.year=S.year||{};
+var yr=today.getFullYear()<2027?2027:today.getFullYear();
+var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function yrd(){return dd(S.year,String(yr),{word:'',goals:[],focus:['','','','','','','','','','','','']})}
+function renderYear(){
+$('#ytitle').textContent=yr;
+var y=yrd(),tk=key(today),h='',planned=0,done=0,total=0,hab=0,wat=0,m,i;
+if(document.activeElement!==$('#yword'))$('#yword').value=y.word||'';
+for(m=0;m<12;m++){var ym=yr+'-'+pad(m+1),keys={},n=new Date(yr,m+1,0).getDate(),first=(new Date(yr,m,1).getDay()+6)%7;
+((S.month[ym]||{}).keys||[]).forEach(function(x){keys[x.d]=1});
+var g=WD.map(function(d){return `<span class='w'>${d[0]}</span>`}).join('');
+for(i=0;i<first;i++)g+='<span></span>';
+for(i=1;i<=n;i++){var k=ym+'-'+pad(i),t=tasksOf(k),dn=t.filter(function(x){return x.done}).length;
+if(t.length){planned++;total+=t.length;done+=dn}
+if((S.water[k]||0)>=S.wg)wat++;
+var c=(t.length?(dn===t.length?'all ':'has '):'')+(keys[k]?'key ':'')+(k===tk?'td':'');
+g+=`<button data-act='day' data-d='${k}' data-go='1' class='${c}' aria-label='${MN[m]} ${i}${t.length?', '+t.length+' tasks':''}'>${i}</button>`}
+h+=`<div class='ym${yr===today.getFullYear()&&m===today.getMonth()?' cur':''}'><button data-act='gomonth' data-n='${m}'>${new Date(yr,m,1).toLocaleDateString(undefined,{month:'long'})}</button><div class='mini'>${g}</div></div>`}
+S.habits.forEach(function(x){for(var d in x.days)if(d.slice(0,4)===String(yr))hab++});
+$('#yr').innerHTML=h;
+var st=[[planned,'days planned'],[done+'/'+total,'tasks done'],[hab,'habit check-ins'],[wat,'water goal days']];
+$('#ystats').innerHTML=st.map(function(x){return `<div><b>${x[0]}</b><span>${x[1]}</span></div>`}).join('');
+$('#ylist').innerHTML=lrows(y.goals,'ytog','ydel');
+var f='';for(m=0;m<12;m++)f+=`<label><span>${MN[m]}</span><input type='text' data-yf='${m}' value='${esc(y.focus[m]||'')}' placeholder='Focus for ${MN[m]}' aria-label='Focus for ${MN[m]}'></label>`;
+$('#yfoc').innerHTML=f}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,id=b.dataset.id,ch=1,o;
+if(a==='yr')yr+=(+b.dataset.n);
+else if(a==='gomonth'){cal=new Date(yr,+b.dataset.n,1);tab='cal'}
+else if(a==='addyi')ch=addTo(yrd().goals,'#yi');
+else if(a==='ytog')yrd().goals.forEach(function(x){if(x.id===id)x.done=!x.done});
+else if(a==='ydel'){o=yrd();o.goals=o.goals.filter(function(x){return x.id!==id})}
+else ch=0;
+if(ch){save();render()}});
+document.addEventListener('input',function(e){var t=e.target,d=t.dataset;
+if(d.yr==='word')yrd().word=t.value;else if(d.yf)yrd().focus[+d.yf]=t.value;else return;save()});
+document.addEventListener('keydown',function(e){if(e.key!=='Enter')return;
+var m={yi:'addyi',wi:'addwi',mi:'addmi',kt:'addkey'}[e.target.id];
+if(m){var b=document.querySelector('[data-act="'+m+'"]');if(b)b.click()}});
+
+/* ---------- Backup ---------- */
+var bk={msg:'',text:'',pending:null},DL=null,LOCAL=!(window.claude&&window.claude.use);
+function backupText(){return JSON.stringify({app:'my-planner',version:1,saved:new Date().toISOString(),data:S},null,1)}
+function counts(d){var t=0,k;for(k in d.tasks||{})t+=(d.tasks[k]||[]).length;return t+' tasks, '+(d.habits||[]).length+' habits, '+(d.goals||[]).length+' goals'}
+function readBackup(txt){var o;try{o=JSON.parse(txt)}catch(e){return null}
+if(o&&o.app==='my-planner'&&o.data)return {data:o.data,saved:o.saved};
+if(o&&typeof o==='object'&&o.tasks&&typeof o.tasks==='object')return {data:o,saved:null};return null}
+function offerRestore(txt){var r=readBackup(txt);
+if(!r){bk.pending=null;bk.msg='That does not look like a planner backup. Nothing was changed.';render();return}
+bk.pending=r;bk.msg='';render()}
+function renderBackup(){
+var c=$('#bkconfirm');
+if(bk.pending){var r=bk.pending;c.hidden=false;
+c.innerHTML=`<h3>Replace everything with this backup?</h3><p class='note'>Backup${r.saved?' from '+esc(new Date(r.saved).toLocaleString()):''}: ${esc(counts(r.data))}. What is in the planner now (${esc(counts(S))}) will be replaced${SY.on?' on all your devices':''}.</p><div class='add'><button class='btn' data-act='bkyes'>Replace with backup</button><button class='btn ghost' data-act='bkno'>Cancel</button></div>`}
+else{c.hidden=true;c.innerHTML=''}
+$('#bkmsg').textContent=bk.msg;
+var ta=$('#bktxt');ta.hidden=!bk.text;if(bk.text&&ta.value!==bk.text)ta.value=bk.text;
+$('#bkfile').hidden=!(DL||LOCAL);
+$('#bkstat').textContent=SY.on?'Syncing to your Claude account':'Saved in this browser only';
+$('#bknote').textContent=SY.on?'Your planner is saved to your account, so it is the same on your phone and computer when you open this page signed in. A backup file is still a good idea now and then.':'Your planner is saved in this browser. Save a backup now and then so you never lose it, and to move it to another device.'}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+if(a==='bkcopy'){var t=backupText();bk.text='';
+var done=function(){bk.msg='Backup text copied. Paste it into a note or email to yourself to keep it safe.';render()};
+var fail=function(){bk.text=t;bk.msg='Copying was blocked here, so the backup text is shown below. Select it all and copy it.';render();var ta=$('#bktxt');ta.focus();ta.select()};
+try{navigator.clipboard.writeText(t).then(done,fail)}catch(err){fail()}}
+else if(a==='bkfile'&&!DL&&LOCAL){var u=URL.createObjectURL(new Blob([backupText()],{type:'application/json'})),l=document.createElement('a');l.href=u;l.download='my-planner-backup-'+key(new Date())+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);bk.msg='Backup file saved to your downloads.';render()}
+else if(a==='bkfile'&&DL){var d=new Date();
+DL.save({filename:'my-planner-backup-'+key(d)+'.json',data:backupText()}).then(function(){bk.msg='Backup file saved.';render()},function(){bk.msg='The file was not saved. You can use Copy backup text instead.';render()})}
+else if(a==='bkpaste'){var v=$('#bkpaste').value.trim();if(!v){$('#bkpaste').focus();return}offerRestore(v)}
+else if(a==='bkno'){bk.pending=null;bk.msg='Restore cancelled. Nothing was changed.';render()}
+else if(a==='bkyes'&&bk.pending){var nd=bk.pending.data;bk.pending=null;
+Object.keys(S).forEach(function(k){delete S[k]});Object.assign(S,nd);
+S.tasks=S.tasks||{};S.habits=S.habits||[];S.goals=S.goals||[];S.water=S.water||{};S.wg=S.wg||8;S.hours=S.hours||{};S.well=S.well||{};S.week=S.week||{};S.month=S.month||{};S.year=S.year||{};
+$('#bkpaste').value='';$('#bkin').value='';bk.msg='Backup restored.';save();render()}});
+document.addEventListener('change',function(e){if(e.target.id!=='bkin'||!e.target.files[0])return;
+var f=e.target.files[0];if(f.size>20*1024*1024){bk.msg='That file is too big to be a planner backup.';render();return}
+f.text().then(offerRestore,function(){bk.msg='That file could not be read.';render()})});
+
+/* ---------- Sync to the Claude account ---------- */
+var SY={on:false,db:null,col:null,ready:false,prev:{},pending:{},busy:false,timer:0,err:''};
+try{SY.pending=JSON.parse(localStorage.getItem('planner_pending')||'{}')||{}}catch(e){}
+var BK=['tasks','hours','well','water','week'];
+function toDocs(s){var o={},core={};
+Object.keys(s).forEach(function(f){if(BK.indexOf(f)<0)core[f]=s[f]});
+o.core=core;
+BK.forEach(function(f){var m=s[f]||{};Object.keys(m).forEach(function(k){var id='m-'+k.slice(0,7);(o[id]=o[id]||{})[f]=o[id][f]||{};o[id][f][k]=m[k]})});
+var r={};Object.keys(o).forEach(function(id){r[id]=JSON.stringify(o[id])});return r}
+function applyDoc(id,j){var o=null;try{o=j?JSON.parse(j):null}catch(e){return}
+if(id==='core'){if(!o)return;Object.keys(S).forEach(function(f){if(BK.indexOf(f)<0&&!(f in o))delete S[f]});Object.keys(o).forEach(function(f){S[f]=o[f]});return}
+if(id.slice(0,2)!=='m-')return;var ym=id.slice(2);
+BK.forEach(function(f){S[f]=S[f]||{};Object.keys(S[f]).forEach(function(k){if(k.slice(0,7)===ym)delete S[f][k]});
+if(o&&o[f])Object.keys(o[f]).forEach(function(k){S[f][k]=o[f][k]})})}
+function persistPending(){try{localStorage.setItem('planner_pending',JSON.stringify(SY.pending))}catch(e){}}
+function markChanges(){var cur=toDocs(S),id;
+for(id in cur)if(cur[id]!==SY.prev[id])SY.pending[id]=1;
+for(id in SY.prev)if(!(id in cur))SY.pending[id]=1;
+SY.prev=cur;persistPending()}
+SY.prev=toDocs(S);
+function afterSave(){if(!SY.prev)return;markChanges();clearTimeout(SY.timer);SY.timer=setTimeout(push,700)}
+function push(){if(!SY.ready||SY.busy||!SY.on)return;var ids=Object.keys(SY.pending);if(!ids.length){renderSync();return}
+SY.busy=true;renderSync();var cur=toDocs(S);
+(function next(){if(!ids.length){SY.busy=false;renderSync();if(Object.keys(SY.pending).length)push();return}
+var id=ids.shift(),j=cur[id],ref=SY.col.doc(id);
+(j?ref.set({j:j,t:Date.now()}):ref.delete()).then(function(){if(toDocs(S)[id]===j)delete SY.pending[id];persistPending();SY.err='';next()},
+function(err){SY.busy=false;SY.err=err&&err.code||'unavailable';if(noWrite(SY.err))return syncOff();renderSync();if(SY.err==='unavailable'||SY.err==='resource_exhausted')SY.timer=setTimeout(push,5000+Math.random()*3000)})})()}
+function noWrite(c){return /invalid_argument|not_granted|revoked|capability_|transform_error/.test(c)}
+function syncOff(){SY.on=false;SY.ready=false;SY.err='';SY.off=true;if(SY.unsub)SY.unsub();try{localStorage.removeItem('planner_synced')}catch(e){}render()}
+var held=false;
+function editing(){var a=document.activeElement;return a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=='file'&&a.type!=='checkbox'}
+function remoteRender(){if(editing()){held=true;return}render()}
+document.addEventListener('focusout',function(){if(held)setTimeout(function(){if(held&&!editing()){held=false;render()}},50)});
+function renderSync(){var b=$('#sync');if(!b)return;
+var n=Object.keys(SY.pending).length;
+b.className='sync'+(SY.on&&SY.ready&&!n&&!SY.err?' ok':SY.on&&(n||SY.busy)?' busy':'');
+$('#synctxt').textContent=!SY.on?'Backup':!SY.ready?(SY.err?'Offline':'Connecting…'):SY.err&&n?'Not synced yet':n||SY.busy?'Saving…':'Synced'}
+function startSync(){if(!window.claude||!window.claude.use)return;
+claude.use('downloads').then(function(d){DL=d;if(tab==='backup')render()},function(){});
+Promise.all([claude.use('db'),claude.use('user')]).then(function(r){var db=r[0],u=r[1];if(!db||!u)return;
+return u.id().then(function(uid){if(!uid)return;
+SY.db=db;SY.col=db.collection('data/users/'+uid);SY.on=true;renderSync();
+var first=true,tmo=setTimeout(function(){if(!SY.ready){SY.err='unavailable';renderSync()}},10000);
+SY.unsub=SY.col.onSnapshot(function(snap){if(SY.off)return;if(snap.metadata.fromCache&&first)return;
+clearTimeout(tmo);var changed=false;
+if(first){first=false;SY.ready=true;SY.err='';
+var cloud={};snap.docs.forEach(function(d){var x=d.data();if(x&&typeof x.j==='string')cloud[d.id]=x.j});
+var synced=localStorage.getItem('planner_synced');
+if(!snap.empty){var local=SY.prev;
+Object.keys(cloud).forEach(function(id){if(!SY.pending[id]&&cloud[id]!==local[id]){applyDoc(id,cloud[id]);changed=true}});
+if(!synced)Object.keys(local).forEach(function(id){if(!(id in cloud))SY.pending[id]=1})}
+else Object.keys(SY.prev).forEach(function(id){SY.pending[id]=1});
+try{localStorage.setItem('planner_synced','1')}catch(e){}
+}else snap.docChanges().forEach(function(ch){if(ch.doc.metadata.hasPendingWrites||SY.pending[ch.doc.id])return;
+var x=ch.type==='removed'?null:ch.doc.data(),j=x&&x.j;if(j===SY.prev[ch.doc.id])return;applyDoc(ch.doc.id,j);changed=true});
+if(changed){try{localStorage.setItem('planner',JSON.stringify(S))}catch(e){}}
+SY.prev=toDocs(S);
+persistPending();if(changed)remoteRender();renderSync();push()},
+function(err){clearTimeout(tmo);SY.err=err&&err.code||'unavailable';if(noWrite(SY.err))return syncOff();renderSync()})})}).catch(function(){})}
+startSync();
+render();
+</script>
+</body>
+</html>
