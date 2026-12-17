@@ -323,11 +323,11 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 </div>
 <div class="card" id="list" hidden></div>
 <div class='card'><div class='row'><h3>Plan your day</h3><span class='muted' style='font-size:13px'>Up to 6 in each</span></div><div class='parts' id='hours'></div></div>
+<div id='wwater'></div>
 </div><div class="colB">
 <div class='sleepbox' id='sleep'></div>
 <div class='card' id='well'></div>
 <div class='card' id='notes'></div>
-<div id='wwater'></div>
 </div></div>
 </section>
 
@@ -505,7 +505,7 @@ renderParts();
 var w=wd(),M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],E=['😞','🙁','😐','🙂','😄'];
 var MO=[[5,'😄','Great','#FFB020'],[6,'🤩','Excited','#FF5FA2'],[12,'🥰','Loved','#FF4F6D'],[4,'🙂','Good','#00B4D8'],[7,'😌','Calm','#45B6FF'],[13,'💪','Strong','#FF7A55'],[3,'😐','Okay','#A0A6B8'],[8,'😴','Tired','#7C8CFF'],[2,'🙁','Meh','#8FA3B8'],[11,'😟','Worried','#F2A541'],[9,'😢','Sad','#4C8DFF'],[10,'😠','Angry','#E8453C'],[1,'😞','Low','#6B7A99'],[14,'🤒','Unwell','#FF9F1C']];
 $('#well').innerHTML=`<h3>How are you feeling? 💛</h3><div class='moods'>${MO.map(function(x){return `<button class='${w.mood===x[0]?'on':''}' style='--mc:${x[3]}' data-act='mood' data-n='${x[0]}' aria-pressed='${w.mood===x[0]}'><span>${x[1]}</span>${x[2]}</button>`}).join('')}</div>`;
-$('#notes').innerHTML=`<h3>Brain dump</h3><textarea data-w='note' rows='3' aria-label='Brain dump'>${esc(w.note||'')}</textarea><h3 style='margin-top:12px'>Gratitude or a win</h3><input type='text' data-w='gr' value='${esc(w.gr||'')}' aria-label='Gratitude or win'>`;
+$('#notes').innerHTML=`<h3>Brain dump</h3><textarea data-w='note' rows='3' aria-label='Brain dump'>${esc(w.note||'')}</textarea>`;
 renderSleep();renderWater()};
 function renderWeek(){var st=new Date(sel);st.setDate(sel.getDate()-((sel.getDay()+6)%7));var en=new Date(st);en.setDate(st.getDate()+6);var f={day:'numeric',month:'short'};
 $('#wtitle').textContent=st.toLocaleDateString(undefined,f)+' – '+en.toLocaleDateString(undefined,f);
