@@ -7,10 +7,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F4EF;--surface:#fff;--ink:#1F2A2C;--muted:#5D6A6B;--line:#DEE3DA;--accent:#2E7D6E;--accent-ink:#fff;--good:#3F9B5E;--warm:#E07A4F;
+:root{--bg:#FFF6EE;--surface:#fff;--ink:#22263A;--muted:#6A6F82;--line:#F1E1D3;--accent:#F2542D;--accent-ink:#fff;--good:#1E9BFF;--warm:#FFB020;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A1B;--surface:#1A2527;--ink:#E9EFEC;--muted:#9AABA8;--line:#2B3A3C;--accent:#5DC2AC;--accent-ink:#0E1A1A;--good:#5CCB85;--warm:#F29A6B}}
-:root[data-theme="dark"]{--bg:#121A1B;--surface:#1A2527;--ink:#E9EFEC;--muted:#9AABA8;--line:#2B3A3C;--accent:#5DC2AC;--accent-ink:#0E1A1A;--good:#5CCB85;--warm:#F29A6B}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131726;--surface:#1D2236;--ink:#F4F5FB;--muted:#A6ABC2;--line:#30374F;--accent:#FF7A55;--accent-ink:#1B0F0A;--good:#45B6FF;--warm:#FFC23D}}
+:root[data-theme="dark"]{--bg:#131726;--surface:#1D2236;--ink:#F4F5FB;--muted:#A6ABC2;--line:#30374F;--accent:#FF7A55;--accent-ink:#1B0F0A;--good:#45B6FF;--warm:#FFC23D}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
@@ -79,9 +79,9 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .stage{--w:#3BA7FF;--sh:150px;--sy:170px;position:relative;width:184px;height:206px;flex:none}
 .blob{position:absolute;inset:-6px -4px 0 -14px;width:calc(100% + 18px);height:calc(100% + 6px);z-index:0;animation:blobby 9s ease-in-out infinite alternate}
-.blob .b1{fill:#BDF3E2}.blob .b2{fill:#FFD6E0}.blob circle{fill:#5FD3B4}
-:root[data-theme="dark"] .blob .b1{fill:#1F5B50}:root[data-theme="dark"] .blob .b2{fill:#5A2D44}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blob .b1{fill:#1F5B50}:root:not([data-theme="light"]) .blob .b2{fill:#5A2D44}}
+.blob .b1{fill:#CDEBFF}.blob .b2{fill:#FFD6C7}.blob circle{fill:#4DB5FF}
+:root[data-theme="dark"] .blob .b1{fill:#1D3E66}:root[data-theme="dark"] .blob .b2{fill:#5A2D44}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blob .b1{fill:#1D3E66}:root:not([data-theme="light"]) .blob .b2{fill:#5A2D44}}
 @keyframes blobby{to{transform:rotate(6deg) scale(1.04)}}
 .stage .cup{position:absolute;left:10px;bottom:4px;z-index:2;background:#EEF8FF;border-radius:6px 6px 28px 28px}
 .face{position:absolute;left:50%;top:50%;width:64px;margin:-14px 0 0 -32px;z-index:2;overflow:visible;animation:bob 2.4s ease-in-out infinite}
@@ -245,7 +245,7 @@ section:not([hidden]){animation:in .35s}
 :root{--shadow:0 8px 24px rgba(70,60,110,.08),0 2px 6px rgba(70,60,110,.05)}
 :root[data-theme=dark]{--shadow:0 8px 24px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--shadow:0 8px 24px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25)}}
-body{background:radial-gradient(900px 500px at 0% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),radial-gradient(900px 500px at 100% 20%,color-mix(in srgb,var(--warm) 12%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
+body{background:radial-gradient(900px 500px at 0% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(900px 500px at 100% 20%,color-mix(in srgb,var(--good) 16%,transparent),transparent 70%),var(--bg);background-attachment:fixed}
 .card,.tabs,.week button,.wbox,.ym,.ystats div,.part,.hero,.sync,.btn.ghost{border:0;box-shadow:var(--shadow)}
 .card{border-radius:28px;padding:18px 20px}
 .hero,.sleepbox{border-radius:30px}
@@ -266,15 +266,22 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .mh td button{border-radius:7px}
 .part{border-radius:26px;padding:14px 16px;transition:transform .25s,box-shadow .4s}
 .part:hover{transform:translateY(-2px)}
-.part:nth-child(1){background:color-mix(in srgb,#FFC24B 15%,var(--surface))}
-.part:nth-child(2){background:color-mix(in srgb,#5DB8FF 14%,var(--surface))}
-.part:nth-child(3){background:color-mix(in srgb,#FF8A65 14%,var(--surface))}
-.part:nth-child(4){background:color-mix(in srgb,#8C7BFF 16%,var(--surface))}
+.part:nth-child(1){background:color-mix(in srgb,#FFC24B 22%,var(--surface))}
+.part:nth-child(2){background:color-mix(in srgb,#3FB0FF 20%,var(--surface))}
+.part:nth-child(3){background:color-mix(in srgb,#FF7A55 20%,var(--surface))}
+.part:nth-child(4){background:color-mix(in srgb,#FF5FA2 16%,var(--surface))}
 .part .add input{background:color-mix(in srgb,var(--surface) 75%,transparent)}
 .part h4{font-size:16px}
 .part.now{border:0}
 .cal-head .btn{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}
 .chk{transition:background .25s,transform .2s}.chk:hover{transform:scale(1.12)}
+.tabs button.on,.week button.on{background:linear-gradient(135deg,var(--accent),var(--warm));color:#fff}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:12px}
+.moods button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:20px;background:var(--bg);font-size:12px;color:var(--muted);transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .25s,box-shadow .25s}
+.moods button span{font-size:28px;line-height:1.1}
+.moods button:hover{transform:translateY(-3px) scale(1.05)}
+.moods button.on{background:color-mix(in srgb,var(--mc) 24%,var(--surface));color:var(--ink);font-weight:500;box-shadow:0 0 0 2.5px var(--mc);transform:scale(1.06)}
+.moods button.on span{animation:pop .45s}
 </style>
 </head>
 <body>
@@ -493,7 +500,8 @@ var m=t.filter(function(x){return x.must}),o=t.filter(function(x){return !x.must
 $('#list').hidden=!t.length;$('#list').innerHTML=t.length?(m.length?`<h3>Must-do</h3>${m.map(row).join('')}`:'')+(o.length?`<h3${m.length?` style='margin-top:14px'`:''}>More to-dos</h3>${o.map(row).join('')}`:''):`<div class='empty'>Nothing planned for this day. Add your first task above.</div>`;
 renderParts();
 var w=wd(),M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],E=['😞','🙁','😐','🙂','😄'];
-$('#well').innerHTML=`<div class='days'>${M.map(function(x){return `<button class='meal${w[x[0]]?' on':''}' data-act='meal' data-m='${x[0]}'>${x[1]}</button>`}).join('')}</div><div class='muted' style='margin-top:12px'>Mood today</div><div class='days'>${E.map(function(e,i){return `<button class='mood${w.mood===i+1?' on':''}' data-act='mood' data-n='${i+1}' aria-label='Mood ${i+1} of 5'>${e}</button>`}).join('')}</div>`;
+var MO=[[5,'😄','Great','#FFB020'],[6,'🤩','Excited','#FF5FA2'],[12,'🥰','Loved','#FF4F6D'],[4,'🙂','Good','#00B4D8'],[7,'😌','Calm','#45B6FF'],[13,'💪','Strong','#FF7A55'],[3,'😐','Okay','#A0A6B8'],[8,'😴','Tired','#7C8CFF'],[2,'🙁','Meh','#8FA3B8'],[11,'😟','Worried','#F2A541'],[9,'😢','Sad','#4C8DFF'],[10,'😠','Angry','#E8453C'],[1,'😞','Low','#6B7A99'],[14,'🤒','Unwell','#FF9F1C']];
+$('#well').innerHTML=`<h3>How are you feeling? 💛</h3><div class='moods'>${MO.map(function(x){return `<button class='${w.mood===x[0]?'on':''}' style='--mc:${x[3]}' data-act='mood' data-n='${x[0]}' aria-pressed='${w.mood===x[0]}'><span>${x[1]}</span>${x[2]}</button>`}).join('')}</div>`;
 $('#notes').innerHTML=`<h3>Brain dump</h3><textarea data-w='note' rows='3' aria-label='Brain dump'>${esc(w.note||'')}</textarea><h3 style='margin-top:12px'>Gratitude or a win</h3><input type='text' data-w='gr' value='${esc(w.gr||'')}' aria-label='Gratitude or win'>`;
 renderSleep();renderWater()};
 function renderWeek(){var st=new Date(sel);st.setDate(sel.getDate()-((sel.getDay()+6)%7));var en=new Date(st);en.setDate(st.getDate()+6);var f={day:'numeric',month:'short'};
