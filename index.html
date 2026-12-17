@@ -285,6 +285,27 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .moods button:hover{transform:translateY(-3px) scale(1.05)}
 .moods button.on{background:color-mix(in srgb,var(--mc) 24%,var(--surface));color:var(--ink);font-weight:500;box-shadow:0 0 0 2.5px var(--mc);transform:scale(1.06)}
 .moods button.on span{animation:pop .45s}
+.gname,.hname{flex:1;min-width:0;font:700 17px "Bricolage Grotesque",sans-serif;background:transparent!important;padding:4px 8px!important;margin-left:-8px;border-radius:12px!important}
+.gname:hover,.hname:hover{background:var(--bg)!important}
+.gbar{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:14px 0 12px}
+.gbar button{height:26px;border-radius:9px;background:color-mix(in srgb,var(--line) 75%,transparent);transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .3s}
+.gbar button:first-child{border-radius:13px 9px 9px 13px}.gbar button:last-child{border-radius:9px 13px 13px 9px}
+.gbar button:hover{transform:scaleY(1.2)}
+.gbar button.on{background:linear-gradient(90deg,var(--accent),var(--warm));background-size:1000% 100%;background-position:calc(var(--i)*11.1%) 0}
+.gctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gctl .pm{width:38px;height:38px;border-radius:50%;background:var(--bg);font-size:20px;font-weight:700;color:var(--accent);box-shadow:var(--shadow);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.gctl .pm:hover{transform:scale(1.12)}
+.gctl b{font:700 22px "Bricolage Grotesque",sans-serif;color:var(--accent);min-width:58px;text-align:center}
+.gmsg{color:var(--muted);font-size:14px}
+.goal.won{box-shadow:0 0 0 2.5px var(--warm),var(--shadow)}.goal.won .gmsg{color:var(--ink);font-weight:500;animation:pop .5s}
+.dhab{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dhab button{display:flex;align-items:center;gap:8px;padding:9px 14px 9px 9px;border-radius:999px;background:var(--bg);font-weight:500;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .3s}
+.dhab button:hover{transform:translateY(-2px)}
+.dhab button i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;box-shadow:inset 0 0 0 2px var(--accent)}
+.dhab button.on{background:linear-gradient(135deg,var(--accent),var(--warm));color:#fff}
+.dhab button.on i{background:#fff;color:var(--accent);box-shadow:none;animation:pop .45s}
+.dhab small{font-size:12px;opacity:.85}
+.lnk{color:var(--accent);font-weight:500;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -327,6 +348,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 </div><div class="colB">
 <div class='sleepbox' id='sleep'></div>
 <div class='card' id='well'></div>
+<div class='card' id='dhab'></div>
 <div class='card' id='notes'></div>
 </div></div>
 </section>
@@ -449,9 +471,9 @@ $("#habits").innerHTML=S.habits.length?S.habits.map(function(h){
 var b="";for(var i=6;i>=0;i--){var d=new Date(today);d.setDate(d.getDate()-i);var k=key(d);
 b+='<button data-act="hab" data-id="'+h.id+'" data-d="'+k+'" class="'+(h.days[k]?"on":"")+'" aria-label="'+k+'">'+WD[(d.getDay()+6)%7][0]+'</button>'}
 var s=streak(h);
-return '<div class="card"><div class="row"><h3>'+esc(h.n)+'</h3><button class="x" data-act="delhab" data-id="'+h.id+'" aria-label="Delete habit">×</button></div><div class="streak">'+(s?s+(s===1?" day":" days")+" in a row":"Start today")+'</div><div class="days">'+b+'</div></div>'}).join(""):'<p class="empty">No habits yet. Add one above and tick it each day.</p>';
+return '<div class="card"><div class="row"><input type="text" class="hname" data-hname="'+h.id+'" value="'+esc(h.n)+'" aria-label="Habit name"><button class="x" data-act="delhab" data-id="'+h.id+'" aria-label="Delete habit">×</button></div><div class="streak">'+(s?s+(s===1?" day":" days")+" in a row":"Start today")+'</div><div class="days">'+b+'</div></div>'}).join(""):'<p class="empty">No habits yet. Add one above and tick it each day.</p>';
 $("#goals").innerHTML=S.goals.length?S.goals.map(function(g){
-return '<div class="card"><div class="row"><h3>'+esc(g.n)+'</h3><button class="x" data-act="delgoal" data-id="'+g.id+'" aria-label="Delete goal">×</button></div><div class="bar"><i style="width:'+g.p+'%" id="b'+g.id+'"></i></div><div class="muted" id="p'+g.id+'">'+g.p+'% complete</div><input type="range" min="0" max="100" value="'+g.p+'" data-id="'+g.id+'" aria-label="Progress"></div>'}).join(""):'<p class="empty">No goals yet. Add one above and slide to update progress.</p>';
+return goalCard(g)}).join(""):'<p class="empty">No goals yet. Add one above, then tap the bar to show how far you are.</p>';
 }
 
 document.addEventListener("click",function(e){
@@ -501,7 +523,7 @@ var t=(S.tasks[key(sel)]||[]).slice().sort(function(a,b){return (a.time||'99:99'
 function row(x){return `<div class='task${x.done?' done':''}${x.id===p?' pop':''}'><button class='chk' data-act='toggle' data-id='${x.id}' aria-label='Mark done'>${CK}</button><span class='t'>${esc(x.t)}</span>${x.time?`<span class='time'>${x.time}</span>`:''}<button class='x' data-act='deltask' data-id='${x.id}' aria-label='Delete task'>×</button></div>`}
 var m=t.filter(function(x){return x.must}),o=t.filter(function(x){return !x.must});
 $('#list').hidden=!t.length;$('#list').innerHTML=t.length?(m.length?`<h3>Must-do</h3>${m.map(row).join('')}`:'')+(o.length?`<h3${m.length?` style='margin-top:14px'`:''}>More to-dos</h3>${o.map(row).join('')}`:''):`<div class='empty'>Nothing planned for this day. Add your first task above.</div>`;
-renderParts();
+renderParts();renderDayHabits();
 var w=wd(),M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],E=['😞','🙁','😐','🙂','😄'];
 var MO=[[5,'😄','Great','#FFB020'],[6,'🤩','Excited','#FF5FA2'],[12,'🥰','Loved','#FF4F6D'],[4,'🙂','Good','#00B4D8'],[7,'😌','Calm','#45B6FF'],[13,'💪','Strong','#FF7A55'],[3,'😐','Okay','#A0A6B8'],[8,'😴','Tired','#7C8CFF'],[2,'🙁','Meh','#8FA3B8'],[11,'😟','Worried','#F2A541'],[9,'😢','Sad','#4C8DFF'],[10,'😠','Angry','#E8453C'],[1,'😞','Low','#6B7A99'],[14,'🤒','Unwell','#FF9F1C']];
 $('#well').innerHTML=`<h3>How are you feeling? 💛</h3><div class='moods'>${MO.map(function(x){return `<button class='${w.mood===x[0]?'on':''}' style='--mc:${x[3]}' data-act='mood' data-n='${x[0]}' aria-pressed='${w.mood===x[0]}'><span>${x[1]}</span>${x[2]}</button>`}).join('')}</div>`;
@@ -701,6 +723,18 @@ if(a==='fbin'){bk.msg='';SY.fb.signIn().catch(function(err){bk.msg=err&&err.code
 else if(a==='fbout'){if(Object.keys(SY.pending).length){bk.msg='Still saving your last changes. Try again in a few seconds.';render();return}
 SY.fb.signOut().then(function(){clearLocal();try{localStorage.removeItem('planner_owner')}catch(e){}bk.msg='Signed out. Your planner is safe in your Google account.';render()})}});
 startSync();
+/* ---------- Goal bar + day habits ---------- */
+function goalCard(g){var p=g.p||0,seg='';for(var i=1;i<=10;i++)seg+=`<button class='${p>=i*10?'on':''}' style='--i:${i-1}' data-act='gset' data-id='${g.id}' data-n='${p===i*10?i*10-10:i*10}' aria-label='Set to ${i*10}%'></button>`;
+return `<div class='card goal${p>=100?' won':''}'><div class='row'><input type='text' class='gname' data-gname='${g.id}' value='${esc(g.n)}' aria-label='Goal name'><button class='x' data-act='delgoal' data-id='${g.id}' aria-label='Delete goal'>×</button></div><div class='gbar'>${seg}</div><div class='gctl'><button class='pm' data-act='gstep' data-id='${g.id}' data-n='-5' aria-label='Less'>−</button><b>${p}%</b><button class='pm' data-act='gstep' data-id='${g.id}' data-n='5' aria-label='More'>+</button><span class='gmsg'>${p>=100?'🎉 You did it!':p>=75?'🔥 Almost there!':p>=50?'💪 Halfway!':p>0?'🌱 Good start!':'Tap the bar to begin'}</span></div></div>`}
+function renderDayHabits(){var k=key(sel),el=$('#dhab');if(!el)return;
+if(!S.habits.length){el.innerHTML=`<h3>Today's habits ✅</h3><div class='empty'>No habits yet. <button class='lnk' data-act='tab' data-v='goals'>Add one in Goals</button></div>`;return}
+var n=S.habits.filter(function(h){return h.days[k]}).length;
+el.innerHTML=`<div class='row'><h3>Today's habits ✅</h3><span class='muted' style='font-size:13px'>${n}/${S.habits.length} done</span></div><div class='dhab'>${S.habits.map(function(h){var s=streak(h);return `<button class='${h.days[k]?'on':''}' data-act='hab' data-id='${h.id}' data-d='${k}' aria-pressed='${!!h.days[k]}'><i>${h.days[k]?'✓':''}</i>${esc(h.n)}${s?`<small>🔥${s}</small>`:''}</button>`}).join('')}</div>`}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,id=b.dataset.id;
+if(a==='gset'||a==='gstep')S.goals.forEach(function(g){if(g.id===id)g.p=Math.max(0,Math.min(100,a==='gset'?+b.dataset.n:(g.p||0)+(+b.dataset.n)))})},true);
+document.addEventListener('change',function(e){var t=e.target,v=(t.value||'').trim();if(!t.dataset)return;
+if(t.dataset.gname&&v){S.goals.forEach(function(g){if(g.id===t.dataset.gname)g.n=v});save()}
+else if(t.dataset.hname&&v){S.habits.forEach(function(h){if(h.id===t.dataset.hname)h.n=v});save()}});
 /* ---------- Day parts (replaces the hourly schedule) ---------- */
 function foldTasks(){var k=key(sel),L=S.tasks[k];if(!L||!L.length)return;var P=partsOf(),left=[],B=['morning','afternoon','evening','night'];
 L.forEach(function(x){var h=x.time?+x.time.slice(0,2):-1,b=h<0?'morning':h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':h>=17&&h<21?'evening':'night';
