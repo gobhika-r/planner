@@ -270,7 +270,10 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .part:nth-child(2){background:color-mix(in srgb,#3FB0FF 20%,var(--surface))}
 .part:nth-child(3){background:color-mix(in srgb,#FF7A55 20%,var(--surface))}
 .part:nth-child(4){background:color-mix(in srgb,#FF5FA2 16%,var(--surface))}
-.part .add input{background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.part .add input,.part .add textarea{background:color-mix(in srgb,var(--surface) 75%,transparent)}
+.part .add{align-items:flex-end}
+.part .add textarea{flex:1;min-width:0;width:100%;resize:none;overflow:hidden;padding:9px 12px;line-height:1.4;min-height:42px;max-height:none;field-sizing:content;font:inherit;color:inherit}
+.part .task{align-items:flex-start}.part .task .chk{margin-top:2px}.part .task .t{white-space:normal;word-break:break-word;line-height:1.4}
 .part h4{font-size:16px}
 .part.now{border:0}
 .cal-head .btn{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}
@@ -714,13 +717,14 @@ function renderParts(){var P=partsOf(),np=key(sel)===key(today)?nowPart():'';
 $('#hours').innerHTML=PARTS.map(function(x){var L=P[x[0]],n=L.length;
 return `<div class='part${x[0]===np?' now':''}'><h4><span>${x[2]} ${x[1]}${x[0]===np?'<em>now</em>':''}</span><small>${L.filter(function(i){return i.done}).length}/${n}</small></h4>`+
 L.map(function(i){return `<div class='task${i.done?' done':''}'><button class='chk' data-act='ptog' data-p='${x[0]}' data-id='${i.id}' aria-label='Mark done'>${CK}</button><span class='t'>${esc(i.t)}</span><button class='x' data-act='pdel' data-p='${x[0]}' data-id='${i.id}' aria-label='Delete'>×</button></div>`}).join('')+
-(n<6?`<div class='add'><input type='text' id='pin-${x[0]}' data-pin='${x[0]}' placeholder='Add something ✨' aria-label='Add to ${x[1]}'><button class='btn' data-act='padd' data-p='${x[0]}' aria-label='Add to ${x[1]}'>+</button></div>`:`<div class='full'>All 6 spots are full! 🎉</div>`)+`</div>`}).join('')}
+(n<6?`<div class='add'><textarea rows='1' id='pin-${x[0]}' data-pin='${x[0]}' placeholder='Add something ✨' aria-label='Add to ${x[1]}'></textarea><button class='btn' data-act='padd' data-p='${x[0]}' aria-label='Add to ${x[1]}'>+</button></div>`:`<div class='full'>All 6 spots are full! 🎉</div>`)+`</div>`}).join('')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,p=b.dataset.p,id=b.dataset.id,P;
 if(a==='padd'){P=partsOf();var inp=$('#pin-'+p),v=inp&&inp.value.trim();if(!v){inp&&inp.focus();return}if(P[p].length<6)P[p].push({id:uid(),t:v,done:false});save();render();var ni=$('#pin-'+p);if(ni)ni.focus()}
 else if(a==='ptog'){partsOf()[p].forEach(function(i){if(i.id===id)i.done=!i.done});save();render()}
 else if(a==='pdel'){P=partsOf();P[p]=P[p].filter(function(i){return i.id!==id});save();render()}
 else if(a==='theme'){var d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),nx=cur==='dark'?'light':'dark';d.dataset.theme=nx;try{localStorage.setItem('planner_theme',nx)}catch(err){}themeBtn()}},true);
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.pin){var b=document.querySelector(`[data-act=padd][data-p=${e.target.dataset.pin}]`);if(b)b.click()}});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset&&t.dataset.pin){t.style.height='auto';t.style.height=t.scrollHeight+'px'}});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&e.target.dataset&&e.target.dataset.pin){e.preventDefault();var b=document.querySelector(`[data-act=padd][data-p=${e.target.dataset.pin}]`);if(b)b.click()}});
 function themeBtn(){var d=document.documentElement,dark=(d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';var b=$('#tbtn');b.textContent=dark?'☀':'☾';b.setAttribute('aria-label',dark?'Switch to light theme':'Switch to dark theme');b.title=b.getAttribute('aria-label')}
 (function(){try{var t=localStorage.getItem('planner_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}themeBtn();
 new MutationObserver(themeBtn).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})})();
