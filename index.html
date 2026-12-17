@@ -163,6 +163,63 @@ textarea{width:100%;resize:vertical}
 @media(max-width:380px){main{padding:16px 12px 40px}.tabs{gap:2px;padding:4px}.tabs button{padding:9px 2px;font-size:14px}h1{font-size:24px}.sync{padding:8px 10px}.card{padding:14px}.ystats b{font-size:19px}}
 .wdots{display:flex;flex-wrap:wrap;gap:4px}.wdots i{width:14px;height:18px;border:2px solid #3BA7FF;border-radius:2px 2px 5px 5px;transition:background .3s}.wdots i.on{background:#3BA7FF}
 @media(max-width:420px){.water-card{flex-direction:column;align-items:flex-start}}
+.hero{position:relative;height:190px;border-radius:20px;overflow:hidden;border:1px solid var(--line);margin-bottom:4px;--k1:#FFD9A8;--k2:#FFF1DA;--sun:#FFB627;--h1:#9ED98C;--h2:#6CC06B;--t:#2A2440;--cl:#fff}
+.hero[data-p=afternoon]{--k1:#6EC6FF;--k2:#D7F0FF;--sun:#FFD23F;--h1:#8FD67F;--h2:#5DB85E}
+.hero[data-p=evening]{--k1:#6B4FA0;--k2:#FF9E6B;--sun:#FF7043;--h1:#6E9C64;--h2:#4F8350;--t:#fff;--cl:#FFD3C2}
+.hero[data-p=night]{--k1:#0E1A3A;--k2:#2B3A6B;--h1:#2E5440;--h2:#234733;--t:#fff;--cl:#5A6890}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.scene .k1{stop-color:var(--k1)}.scene .k2{stop-color:var(--k2)}
+.scene .h1{fill:var(--h1)}.scene .h2{fill:var(--h2)}
+.sun circle{fill:var(--sun)}.sun .glow{opacity:.25}.rays path{stroke:var(--sun);stroke-width:5;stroke-linecap:round}
+.rays{animation:spin 18s linear infinite}.sun .glow{animation:pulse 3s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.18)}}
+.sunpos{transform:translate(175px,110px);transition:transform 1s}
+.hero[data-p=morning] .sun{animation:rise 6s ease-out both}
+@keyframes rise{from{transform:translateY(40px)}}
+.hero[data-p=afternoon] .sunpos{transform:translate(330px,44px)}
+.hero[data-p=evening] .sunpos{transform:translate(430px,120px)}
+.hero[data-p=evening] .sun{animation:set 8s ease-in-out infinite alternate}
+@keyframes set{to{transform:translateY(8px)}}
+.hero[data-p=night] .sunpos,.moonpos,.stars{display:none}
+.hero[data-p=night] .moonpos,.hero[data-p=night] .stars{display:inline}
+.moonpos{transform:translate(420px,46px)}.moon{fill:#FFF4C2}.bite{fill:var(--k1)}
+.stars circle{fill:#fff;animation:tw 2.5s ease-in-out infinite}.stars circle:nth-child(2n){animation-delay:1.2s}.stars circle:nth-child(3n){animation-delay:.6s}
+@keyframes tw{50%{opacity:.2}}
+.cl path{fill:var(--cl);opacity:.8}
+.cl{animation:drift 70s linear infinite}.c1{animation-delay:-10s}.c2{animation-duration:95s;animation-delay:-60s}.c3{animation-duration:120s;animation-delay:-30s}
+.c2 path{transform:translateY(18px) scale(.75)}.c3 path{transform:translateY(-6px) scale(1.15)}
+@keyframes drift{from{transform:translateX(-90px)}to{transform:translateX(640px)}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.fl .st{stroke:#3E8E47;stroke-width:2.4;fill:none;stroke-linecap:round}.fl .lf{fill:#4FA457}.fl .ct{fill:#FFC93C}
+.hero[data-p=night] .fl{filter:brightness(.6)}
+.hero-txt{position:absolute;left:18px;top:16px;right:110px;color:var(--t)}
+.hero-txt h1{font-size:26px;line-height:1.1;text-shadow:0 1px 8px color-mix(in srgb,var(--k2) 60%,transparent)}
+.hero-txt p{margin:6px 0 0;font-size:14px;font-weight:500;opacity:.9}
+#hiname button{margin-top:6px;font-size:13px;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.75);color:#2A2440}
+#hiname input{margin-top:6px;padding:6px 10px;border-radius:10px;border:0;font-size:16px;width:170px;max-width:100%;color:#2A2440;background:#fff}
+.hero .sync{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.82);color:#4A4560;border-color:transparent}
+@media(max-width:420px){.hero{height:236px}.hero-txt{right:16px;top:54px}.hero-txt h1{font-size:23px}}
+.sleepbox{position:relative;border-radius:20px;overflow:hidden;margin-bottom:14px;padding:16px;color:var(--st);background:linear-gradient(160deg,var(--sa),var(--sb));transition:background .4s,color .4s;--sa:#1B1E3F;--sb:#2E2A5C;--st:#fff}
+.sleepbox .sz{display:flex;gap:14px;align-items:center}
+.sleepbox .ch{width:96px;height:96px;flex:none;transition:transform .4s,filter .4s}
+.sleepbox .ch svg{width:100%;height:100%;overflow:visible}
+.sleepbox .bodyc{fill:var(--cf);stroke:rgba(0,0,0,.12);stroke-width:2}
+.sleepbox .fc *{stroke:#2A2440;stroke-width:3.4;stroke-linecap:round;fill:none}.sleepbox .fc .ey{fill:#2A2440;stroke:none}.sleepbox .fc .bl{fill:#FF8FAB;stroke:none;opacity:.8}.sleepbox .fc .mo{fill:#E5485A}
+.sleepbox .ry{stroke:var(--cf);stroke-width:5;stroke-linecap:round}
+.sleepbox[data-m=good] .ch{animation:bob 2s ease-in-out infinite}
+.sleepbox[data-m=good] .ry{animation:spin 14s linear infinite;transform-origin:50px 50px}
+.sleepbox .sp i{position:absolute;width:10px;height:10px;background:#FFF3B0;opacity:0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sleepbox[data-m=good] .sp i{animation:twinkle 1.8s ease-in-out infinite}.sleepbox .sp i:nth-child(2){animation-delay:.6s}.sleepbox .sp i:nth-child(3){animation-delay:1.2s}
+.sleepbox h3{font-size:19px}.sleepbox .hrs{font:700 34px/1 "Bricolage Grotesque",sans-serif;margin:4px 0}
+.sleepbox .msg{font-size:14px;font-weight:500;opacity:.95}
+.sleepbox input[type=range]{width:100%;margin:14px 0 2px;height:30px;accent-color:#FFC93C}
+.sleepbox .ticks{display:flex;justify-content:space-between;font-size:12px;opacity:.8}
+.sleepbox .why{margin-top:12px}.sleepbox .why input{width:100%;padding:10px 12px;border-radius:12px;border:0;background:rgba(255,255,255,.9);color:#2A2440;font-size:16px}
+.sleepbox .why small{display:block;margin-top:4px;font-size:12px;opacity:.85}
+.sleepbox .pick{display:flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;flex-wrap:wrap}
+.sleepbox .pick button{padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.2);color:inherit;border:1.5px solid rgba(255,255,255,.35);font-size:13px}
+.sleepbox .pick button.on{background:rgba(255,255,255,.9);color:#2A2440}
 section[hidden]{display:none}
 section:not([hidden]){animation:in .35s}
 @keyframes in{from{opacity:0;transform:translateY(8px)}}
@@ -171,7 +228,23 @@ section:not([hidden]){animation:in .35s}
 </head>
 <body>
 <main>
-<div class="top"><h1>My Planner</h1><button class="sync" id="sync" data-act="tab" data-v="backup" aria-label="Backup and sync"><i></i><span id="synctxt">This device</span></button></div>
+<header class="hero" id="hero" data-p="morning">
+<svg class="scene" viewBox="0 0 600 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop class="k1" offset="0"/><stop class="k2" offset="1"/></linearGradient></defs>
+<rect width="600" height="190" fill="url(#sky)"/>
+<g class="stars"><circle cx="60" cy="30" r="1.6"/><circle cx="150" cy="55" r="1.2"/><circle cx="230" cy="22" r="1.8"/><circle cx="330" cy="48" r="1.2"/><circle cx="400" cy="18" r="1.5"/><circle cx="540" cy="70" r="1.3"/><circle cx="580" cy="26" r="1.7"/><circle cx="280" cy="80" r="1"/></g>
+<g class="sunpos"><g class="sun"><g class="rays"><path d="M0-40v-10M0 40v10M-40 0h-10M40 0h10M28-28l7-7M-28 28l-7 7M28 28l7 7M-28-28l-7-7"/></g><circle r="26"/><circle class="glow" r="36"/></g></g>
+<g class="moonpos"><circle class="moon" r="20"/><circle class="bite" cx="9" cy="-7" r="17"/></g>
+<g class="cl c1"><path d="M0 30a14 14 0 0 1 22-12a18 18 0 0 1 34 2a12 12 0 0 1 4 24H6A12 12 0 0 1 0 30z"/></g>
+<g class="cl c2"><path d="M0 30a14 14 0 0 1 22-12a18 18 0 0 1 34 2a12 12 0 0 1 4 24H6A12 12 0 0 1 0 30z"/></g>
+<g class="cl c3"><path d="M0 30a14 14 0 0 1 22-12a18 18 0 0 1 34 2a12 12 0 0 1 4 24H6A12 12 0 0 1 0 30z"/></g>
+<path class="h1" d="M0 140C90 100 170 104 260 128S430 96 600 120V190H0z"/>
+<path class="h2" d="M0 160C120 136 220 150 330 158S520 140 600 150V190H0z"/>
+<g id="flowers"></g>
+</svg>
+<div class="hero-txt"><h1 id="hi">Hello!</h1><p id="hisub"></p><span id="hiname"></span></div>
+<button class="sync" id="sync" data-act="tab" data-v="backup" aria-label="Backup and sync"><i></i><span id="synctxt">This device</span></button>
+</header>
 <div class="tabs" role="tablist">
 <button data-act="tab" data-v="today">Day</button>
 <button data-act="tab" data-v="week">Week</button>
@@ -191,6 +264,7 @@ section:not([hidden]){animation:in .35s}
 </div>
 <div class="card" id="list"></div>
 <div class='card'><h3>Hourly schedule</h3><div id='hours'></div></div>
+<div class='sleepbox' id='sleep'></div>
 <div class='card' id='well'></div>
 <div class='card' id='notes'></div>
 <div id='wwater'></div>
@@ -228,7 +302,7 @@ section:not([hidden]){animation:in .35s}
 
 <section id="v-backup" hidden>
 <h2>Backup &amp; sync</h2>
-<div class="card"><h3 id="bkstat"></h3><p class="note" id="bknote"></p></div>
+<div class="card"><h3 id="bkstat"></h3><p class="note" id="bknote"></p><div id="acct"></div></div>
 <div class="card confirm" id="bkconfirm" hidden></div>
 <div class="card"><h3>Save a backup</h3><p class="note">Keep a copy of everything: tasks, habits, goals, water, notes and plans.</p><div class="add"><button class="btn" data-act="bkfile" id="bkfile" hidden>Save backup file</button><button class="btn ghost" data-act="bkcopy">Copy backup text</button></div><p class="note" id="bkmsg" role="status"></p><textarea id="bktxt" rows="4" readonly hidden aria-label="Backup text"></textarea></div>
 <div class="card"><h3>Restore a backup</h3><p class="note">Pick a backup file, or paste backup text. You will be asked before anything is replaced.</p><div class="add"><input type="file" id="bkin" accept=".json,.txt,application/json,text/plain" aria-label="Backup file"></div><textarea id="bkpaste" rows="3" placeholder="Or paste backup text here" aria-label="Paste backup text" style="margin-top:10px"></textarea><div class="add" style="margin-top:8px"><button class="btn ghost" data-act="bkpaste">Restore pasted text</button></div></div>
@@ -265,7 +339,7 @@ function render(){
 ["today","week","cal","year","goals","backup"].forEach(function(v){$("#v-"+v).hidden=v!==tab});
 document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.v===tab)});
 if(tab==="today")renderToday();else if(tab==="week")renderWeek();else if(tab==="cal")renderCal();else if(tab==="year")renderYear();else if(tab==="backup")renderBackup();else renderGoals();
-renderSync();
+renderSync();renderHero();
 }
 
 function renderToday(){
@@ -336,7 +410,7 @@ else if(a==="wgoal")S.wg=Math.min(20,Math.max(1,S.wg+(+b.dataset.n)));
 save();render();
 });
 document.addEventListener("input",function(e){
-if(e.target.type!=="range")return;var id=e.target.dataset.id,v=+e.target.value;
+if(e.target.type!=="range"||!e.target.dataset.id)return;var id=e.target.dataset.id,v=+e.target.value;
 S.goals.forEach(function(g){if(g.id===id)g.p=v});
 $("#b"+id).style.width=v+"%";$("#p"+id).textContent=v+"% complete";save();
 });
@@ -366,9 +440,9 @@ $('#list').innerHTML=t.length?(m.length?`<h3>Must-do</h3>${m.map(row).join('')}`
 var h=hrd(),s='';for(var i=6;i<=22;i++){var lb=(i%12||12)+(i<12?' AM':' PM');s+=`<label class='hr'><span>${lb}</span><input type='text' data-h='${i}' value='${esc(h[i]||'')}' aria-label='Plan for ${lb}'></label>`}
 $('#hours').innerHTML=s;
 var w=wd(),M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],E=['😞','🙁','😐','🙂','😄'];
-$('#well').innerHTML=`<div class='days'>${M.map(function(x){return `<button class='meal${w[x[0]]?' on':''}' data-act='meal' data-m='${x[0]}'>${x[1]}</button>`}).join('')}</div><div class='add' style='margin-top:12px'><label>Sleep (hours) <input type='text' data-w='sleep' value='${esc(w.sleep||'')}' size='4'></label></div><div class='muted' style='margin-top:12px'>Mood today</div><div class='days'>${E.map(function(e,i){return `<button class='mood${w.mood===i+1?' on':''}' data-act='mood' data-n='${i+1}' aria-label='Mood ${i+1} of 5'>${e}</button>`}).join('')}</div>`;
+$('#well').innerHTML=`<div class='days'>${M.map(function(x){return `<button class='meal${w[x[0]]?' on':''}' data-act='meal' data-m='${x[0]}'>${x[1]}</button>`}).join('')}</div><div class='muted' style='margin-top:12px'>Mood today</div><div class='days'>${E.map(function(e,i){return `<button class='mood${w.mood===i+1?' on':''}' data-act='mood' data-n='${i+1}' aria-label='Mood ${i+1} of 5'>${e}</button>`}).join('')}</div>`;
 $('#notes').innerHTML=`<h3>Brain dump</h3><textarea data-w='note' rows='3' aria-label='Brain dump'>${esc(w.note||'')}</textarea><h3 style='margin-top:12px'>Gratitude or a win</h3><input type='text' data-w='gr' value='${esc(w.gr||'')}' aria-label='Gratitude or win'>`;
-renderWater()};
+renderSleep();renderWater()};
 function renderWeek(){var st=new Date(sel);st.setDate(sel.getDate()-((sel.getDay()+6)%7));var en=new Date(st);en.setDate(st.getDate()+6);var f={day:'numeric',month:'short'};
 $('#wtitle').textContent=st.toLocaleDateString(undefined,f)+' – '+en.toLocaleDateString(undefined,f);
 var w=wkd(),b='',g='',i;
@@ -462,8 +536,10 @@ else{c.hidden=true;c.innerHTML=''}
 $('#bkmsg').textContent=bk.msg;
 var ta=$('#bktxt');ta.hidden=!bk.text;if(bk.text&&ta.value!==bk.text)ta.value=bk.text;
 $('#bkfile').hidden=!(DL||LOCAL);
-$('#bkstat').textContent=SY.on?'Syncing to your Claude account':'Saved in this browser only';
-$('#bknote').textContent=SY.on?'Your planner is saved to your account, so it is the same on your phone and computer when you open this page signed in. A backup file is still a good idea now and then.':'Your planner is saved in this browser. Save a backup now and then so you never lose it, and to move it to another device.'}
+var fb=SY.mode==='firebase';
+$('#acct').innerHTML=fb?(SY.user?`<p class='note'>Signed in as <b>${esc(SY.user.email||SY.user.name)}</b></p><button class='btn ghost' data-act='fbout'>Sign out</button>`:`<button class='btn' data-act='fbin'>Sign in with Google</button>`):'';
+$('#bkstat').textContent=fb&&SY.user?'Syncing to your Google account':fb?'Sign in to use your planner on every device':SY.on?'Syncing to your Claude account':'Saved in this browser only';
+$('#bknote').textContent=fb&&SY.user?'Your planner is saved to your Google account and only you can see it. Sign in with the same Google account on your phone, iPad or laptop and it will be the same everywhere.':fb?'Right now your planner is saved in this browser only. Sign in with Google and it follows you to all your devices, private to you.':SY.on?'Your planner is saved to your account, so it is the same on your phone and computer when you open this page signed in. A backup file is still a good idea now and then.':'Your planner is saved in this browser. Save a backup now and then so you never lose it, and to move it to another device.'}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
 if(a==='bkcopy'){var t=backupText();bk.text='';
 var done=function(){bk.msg='Backup text copied. Paste it into a note or email to yourself to keep it safe.';render()};
@@ -509,7 +585,7 @@ SY.busy=true;renderSync();var cur=toDocs(S);
 var id=ids.shift(),j=cur[id],ref=SY.col.doc(id);
 (j?ref.set({j:j,t:Date.now()}):ref.delete()).then(function(){if(toDocs(S)[id]===j)delete SY.pending[id];persistPending();SY.err='';next()},
 function(err){SY.busy=false;SY.err=err&&err.code||'unavailable';if(noWrite(SY.err))return syncOff();renderSync();if(SY.err==='unavailable'||SY.err==='resource_exhausted')SY.timer=setTimeout(push,5000+Math.random()*3000)})})()}
-function noWrite(c){return /invalid_argument|not_granted|revoked|capability_|transform_error/.test(c)}
+function noWrite(c){return /invalid_argument|not_granted|revoked|capability_|transform_error|permission-denied|unauthenticated/.test(c)}
 function syncOff(){SY.on=false;SY.ready=false;SY.err='';SY.off=true;if(SY.unsub)SY.unsub();try{localStorage.removeItem('planner_synced')}catch(e){}render()}
 var held=false;
 function editing(){var a=document.activeElement;return a&&/INPUT|TEXTAREA/.test(a.tagName)&&a.type!=='file'&&a.type!=='checkbox'}
@@ -518,14 +594,10 @@ document.addEventListener('focusout',function(){if(held)setTimeout(function(){if
 function renderSync(){var b=$('#sync');if(!b)return;
 var n=Object.keys(SY.pending).length;
 b.className='sync'+(SY.on&&SY.ready&&!n&&!SY.err?' ok':SY.on&&(n||SY.busy)?' busy':'');
-$('#synctxt').textContent=!SY.on?'Backup':!SY.ready?(SY.err?'Offline':'Connecting…'):SY.err&&n?'Not synced yet':n||SY.busy?'Saving…':'Synced'}
-function startSync(){if(!window.claude||!window.claude.use)return;
-claude.use('downloads').then(function(d){DL=d;if(tab==='backup')render()},function(){});
-Promise.all([claude.use('db'),claude.use('user')]).then(function(r){var db=r[0],u=r[1];if(!db||!u)return;
-return u.id().then(function(uid){if(!uid)return;
-SY.db=db;SY.col=db.collection('data/users/'+uid);SY.on=true;renderSync();
+$('#synctxt').textContent=!SY.on?(SY.mode==='firebase'?'Sign in':'Backup'):!SY.ready?(SY.err?'Offline':'Connecting…'):SY.err&&n?'Not synced yet':n||SY.busy?'Saving…':'Synced'}
+function attachCol(col){SY.col=col;SY.on=true;SY.off=false;SY.ready=false;SY.err='';renderSync();
 var first=true,tmo=setTimeout(function(){if(!SY.ready){SY.err='unavailable';renderSync()}},10000);
-SY.unsub=SY.col.onSnapshot(function(snap){if(SY.off)return;if(snap.metadata.fromCache&&first)return;
+SY.unsub=col.onSnapshot(function(snap){if(SY.off||SY.col!==col)return;if(snap.metadata.fromCache&&first)return;
 clearTimeout(tmo);var changed=false;
 if(first){first=false;SY.ready=true;SY.err='';
 var cloud={};snap.docs.forEach(function(d){var x=d.data();if(x&&typeof x.j==='string')cloud[d.id]=x.j});
@@ -540,9 +612,107 @@ var x=ch.type==='removed'?null:ch.doc.data(),j=x&&x.j;if(j===SY.prev[ch.doc.id])
 if(changed){try{localStorage.setItem('planner',JSON.stringify(S))}catch(e){}}
 SY.prev=toDocs(S);
 persistPending();if(changed)remoteRender();renderSync();push()},
-function(err){clearTimeout(tmo);SY.err=err&&err.code||'unavailable';if(noWrite(SY.err))return syncOff();renderSync()})})}).catch(function(){})}
+function(err){clearTimeout(tmo);SY.err=err&&err.code||'unavailable';if(noWrite(SY.err))return syncOff();renderSync()})}
+function startSync(){if(!window.claude||!window.claude.use)return;
+SY.mode='claude';
+claude.use('downloads').then(function(d){DL=d;if(tab==='backup')render()},function(){});
+Promise.all([claude.use('db'),claude.use('user')]).then(function(r){var db=r[0],u=r[1];if(!db||!u)return;
+return u.id().then(function(uid){if(!uid)return;attachCol(db.collection('data/users/'+uid))})}).catch(function(){})}
+/* Google sign-in (Firebase) for the hosted copy. The module script below calls fbReady. */
+SY.mode=window.claude&&window.claude.use?'claude':'local';SY.user=null;
+function clearLocal(){Object.keys(S).forEach(function(k){delete S[k]});Object.assign(S,{tasks:{},habits:[],goals:[],water:{},wg:8,hours:{},well:{},week:{},month:{},year:{}});
+SY.pending={};persistPending();SY.prev=toDocs(S);
+try{localStorage.setItem('planner',JSON.stringify(S));localStorage.removeItem('planner_synced')}catch(e){}}
+window.fbReady=function(api){SY.mode='firebase';SY.fb=api;renderSync();if(tab==='backup')render();
+api.onUser(function(u){
+if(u){var owner=localStorage.getItem('planner_owner');
+if(owner&&owner!==u.uid){clearLocal()}
+try{localStorage.setItem('planner_owner',u.uid)}catch(e){}
+SY.user={email:u.email||'',name:u.displayName||''};attachCol(api.col(u.uid))}
+else{SY.user=null;if(SY.unsub)SY.unsub();SY.unsub=null;SY.col=null;SY.on=false;SY.ready=false}
+render()})};
+window.fbFail=function(){SY.mode='local';SY.fbErr=1;render()};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b||!SY.fb)return;var a=b.dataset.act;
+if(a==='fbin'){bk.msg='';SY.fb.signIn().catch(function(err){bk.msg=err&&err.code==='auth/popup-closed-by-user'?'Sign-in was closed before it finished.':'Sign-in did not work. Please try again.';render()})}
+else if(a==='fbout'){if(Object.keys(SY.pending).length){bk.msg='Still saving your last changes. Try again in a few seconds.';render();return}
+SY.fb.signOut().then(function(){clearLocal();try{localStorage.removeItem('planner_owner')}catch(e){}bk.msg='Signed out. Your planner is safe in your Google account.';render()})}});
 startSync();
+/* ---------- Sleep box ---------- */
+var CH={sun:'Sunny',moon:'Moony',cloud:'Cloudy'};
+function sleepMood(h){return !h?'none':h<4?'low':h<8?'ok':'good'}
+function sleepColors(h){var S0=[[27,30,63],[46,42,92]],S1=[[84,96,196],[150,130,228]],S2=[[255,200,85],[255,241,200]],x=Math.min(h,12),u,P,Q;
+if(x<=6){u=x/6;P=S0;Q=S1}else{u=(x-6)/6;P=S1;Q=S2}
+var m=function(a,b){return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*u)})+')'};
+return {a:m(P[0],Q[0]),b:m(P[1],Q[1]),t:x>=8.5?'#2A2440':'#fff'}}
+function charSvg(c,m){var face={none:'<path d="M36 52q5 4 10 0M54 52q5 4 10 0"/><path d="M45 64h10"/>',low:'<path d="M35 50h11M54 50h11"/><path d="M44 66q6-5 12 0"/>',ok:'<circle class="ey" cx="41" cy="51" r="4"/><circle class="ey" cx="59" cy="51" r="4"/><path d="M44 62q6 5 12 0"/>',good:'<path d="M35 53q6-9 12 0M53 53q6-9 12 0"/><ellipse class="bl" cx="32" cy="62" rx="5" ry="3"/><ellipse class="bl" cx="68" cy="62" rx="5" ry="3"/><path class="mo" d="M41 60q9 1 18 0q-2 11-9 11t-9-11z"/>'}[m];
+var body=c==='moon'?'<path class="bodyc" d="M62 14a38 38 0 1 0 24 58a32 32 0 0 1-24-58z"/>':c==='cloud'?'<path class="bodyc" d="M24 78a18 18 0 0 1 2-36a24 24 0 0 1 46-6a20 20 0 0 1 6 42z"/>':'<g class="ry"><path d="M50 4v10M50 86v10M4 50h10M86 50h10M17 17l7 7M76 76l7 7M83 17l-7 7M24 76l-7 7"/></g><circle class="bodyc" cx="50" cy="50" r="30"/>';
+var fx=c==='moon'?' transform="translate(-6 2)"':'';
+return '<svg viewBox="0 0 100 100" aria-hidden="true">'+body+'<g class="fc"'+fx+'>'+face+'</g></svg>'}
+function fmtH(h){var w=Math.floor(h);return (h%1?w+'½':w)+(h===1?' hour':' hours')}
+function paintSleep(){var box=$('#sleep');if(!box)return;var w=wd(),h=parseFloat(w.sleep)||0;h=Math.max(0,Math.min(12,h));var m=sleepMood(h),c=S.sleepChar||'moon',col=sleepColors(h);
+box.dataset.m=m;box.style.setProperty('--sa',col.a);box.style.setProperty('--sb',col.b);box.style.setProperty('--st',col.t);
+box.style.setProperty('--cf',c==='moon'?(h>=8?'#FFF1A8':'#F3E9C8'):c==='cloud'?'#FFFFFF':(h>=8?'#FFC93C':h>=4?'#FFD86B':'#E8C98A'));
+$('#shrs').textContent=h?fmtH(h):'Not set yet';
+$('#smsg').textContent={none:'Drag the slider to tell me how long you slept last night.',low:'That was a short night. What kept you awake?',ok:'Not bad! A little more sleep tonight would be lovely.',good:'Good job! You slept really well. 🌟'}[m];
+var ch=$('#schar');ch.innerHTML=charSvg(c,m);ch.style.transform='scale('+(0.8+Math.min(h,12)/12*0.25)+')';ch.style.filter=h&&h<4?'saturate(.6) brightness(.9)':'none';
+$('#swhy').hidden=!(h&&h<4)}
+function renderSleep(){var w=wd(),h=parseFloat(w.sleep)||0,c=S.sleepChar||'moon';
+$('#sleep').innerHTML=`<div class='sp' aria-hidden='true'><i style='left:18px;top:14px'></i><i style='left:100px;top:30px'></i><i style='right:24px;top:18px'></i></div><div class='sz'><div class='ch' id='schar'></div><div><h3>Last night's sleep</h3><div class='hrs' id='shrs'></div><div class='msg' id='smsg' role='status'></div></div></div>
+<input type='range' id='sl' min='0' max='12' step='0.5' value='${Math.min(12,h)}' data-w='sleep' aria-label='Hours slept'><div class='ticks'><span>0</span><span>4</span><span>8</span><span>12 hrs</span></div>
+<div class='why' id='swhy'><input type='text' data-w='awake' value='${esc(w.awake||'')}' placeholder='Stress, phone, noise, a busy mind…' aria-label='What kept you awake'><small>Saved automatically</small></div>
+<div class='pick'><span>Your sleep buddy:</span>${Object.keys(CH).map(function(k){return `<button data-act='schar' data-c='${k}' class='${k===c?'on':''}' aria-pressed='${k===c}'>${CH[k]}</button>`}).join('')}</div>`;
+paintSleep()}
+document.addEventListener('input',function(e){if(e.target.id==='sl')paintSleep()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act=schar]');if(!b)return;S.sleepChar=b.dataset.c;save();render()});
+/* ---------- Garden greeting ---------- */
+(function(){var F=[[18,40,'#FF7EB6'],[60,30,'#FFFFFF'],[96,46,'#B48CFF'],[140,34,'#FFD23F'],[200,42,'#FF7EB6'],[250,28,'#FFFFFF'],[300,44,'#FF9F5A'],[350,32,'#B48CFF'],[400,46,'#FF7EB6'],[450,30,'#FFD23F'],[500,40,'#FFFFFF'],[548,34,'#FF9F5A'],[584,44,'#B48CFF']];
+$('#flowers').innerHTML=F.map(function(f,i){var x=f[0],h=f[1],y=190-h,P='';for(var k=0;k<5;k++){var a=k*72*Math.PI/180;P+=`<circle cx='${(x+Math.cos(a)*6).toFixed(1)}' cy='${(y+Math.sin(a)*6).toFixed(1)}' r='5' fill='${f[2]}'/>`}
+return `<g class='fl' style='animation-delay:${-(i*0.7)%3.2}s;animation-duration:${2.6+(i%4)*0.4}s'><path class='st' d='M${x} 190q${i%2?5:-5} ${-h/2} 0 ${-h}'/><ellipse class='lf' cx='${x+(i%2?-6:6)}' cy='${190-h*.4}' rx='6' ry='3' transform='rotate(${i%2?30:-30} ${x+(i%2?-6:6)} ${190-h*.4})'/>${P}<circle class='ct' cx='${x}' cy='${y}' r='4'/></g>`}).join('')})();
+var nameEdit=false;
+function myName(){var n=(SY.user&&SY.user.name)||SY.cname||'';if(!n){try{n=localStorage.getItem('planner_name')||''}catch(e){}}return (n.trim().split(/\s+/)[0]||'')}
+function renderHero(){var h=new Date().getHours(),p=h>=5&&h<12?'morning':h>=12&&h<17?'afternoon':h>=17&&h<21?'evening':'night';
+$('#hero').dataset.p=p;var n=myName();
+$('#hi').textContent=(p==='night'?'Good night':'Good '+p)+(n?', '+n:'')+'!';
+$('#hisub').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+' · '+{morning:"Let's make today lovely.",afternoon:"Keep going, you're doing great.",evening:"Time to slow down and look back on today.",night:"Rest well. Tomorrow is a fresh page."}[p];
+var box=$('#hiname'),signed=SY.user||SY.cname;
+if(nameEdit){if(!box.querySelector('input')){box.innerHTML=`<input type='text' id='nmin' placeholder='Your name' aria-label='Your name' maxlength='30'>`;var i=$('#nmin');i.value=n;i.focus()}}
+else box.innerHTML=signed?'':`<button data-act='nmedit'>${n?'Change name':'Add your name'}</button>`}
+function saveName(){var i=$('#nmin');if(!i)return;try{localStorage.setItem('planner_name',i.value.trim())}catch(e){}nameEdit=false;renderHero()}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(b&&b.dataset.act==='nmedit'){nameEdit=true;renderHero()}});
+document.addEventListener('keydown',function(e){if(e.target.id==='nmin'&&e.key==='Enter')saveName();if(e.target.id==='nmin'&&e.key==='Escape'){nameEdit=false;renderHero()}});
+document.addEventListener('focusout',function(e){if(e.target.id==='nmin')setTimeout(saveName,0)});
+setInterval(renderHero,60000);
+if(window.claude&&window.claude.use)claude.use('user').then(function(u){return u&&u.me&&u.me()}).then(function(m){if(m&&m.name){SY.cname=m.name;renderHero()}}).catch(function(){});
 render();
+</script>
+<script>
+/* Paste your Firebase web app settings here. Leave it empty to save in the browser only. */
+window.FIREBASE_CONFIG={
+  apiKey:"AIzaSyDBxnK2CnZRcHLpu4vzU5AP_wnAeodkm2Y",
+  authDomain:"yearly-planner-91768.firebaseapp.com",
+  projectId:"yearly-planner-91768",
+  storageBucket:"yearly-planner-91768.firebasestorage.app",
+  messagingSenderId:"559526524906",
+  appId:"1:559526524906:web:8e2a1ac44febc37075e493"
+};
+</script>
+<script type="module">
+const C=window.FIREBASE_CONFIG;
+if(C&&C.apiKey&&!(window.claude&&window.claude.use)){
+const V='https://www.gstatic.com/firebasejs/13.4.0/';
+try{
+const [{initializeApp},A,F]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+const app=initializeApp(C),auth=A.getAuth(app),db=F.getFirestore(app),gp=new A.GoogleAuthProvider();
+gp.setCustomParameters({prompt:'select_account'});
+A.getRedirectResult(auth).catch(()=>{});
+const col=uid=>{const c=F.collection(db,'users',uid,'planner');return{
+doc:id=>({set:d=>F.setDoc(F.doc(c,id),d),delete:()=>F.deleteDoc(F.doc(c,id))}),
+onSnapshot:(n,e)=>F.onSnapshot(c,n,e)}};
+window.fbReady({col,
+signIn:()=>A.signInWithPopup(auth,gp).catch(err=>{if(/popup-blocked|operation-not-supported/.test(err.code))return A.signInWithRedirect(auth,gp);throw err}),
+signOut:()=>A.signOut(auth),
+onUser:f=>A.onAuthStateChanged(auth,f)});
+}catch(e){console.error(e);window.fbFail&&window.fbFail()}}
 </script>
 </body>
 </html>
