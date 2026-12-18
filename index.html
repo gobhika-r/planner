@@ -342,6 +342,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .rollbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--warm) 20%,var(--surface));font-size:14px}
 .rollout{display:flex;justify-content:flex-end;margin-top:8px}
 .grid button.on{background:var(--ink);color:var(--surface)}
+.sdd{flex:none;min-width:64px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--warm) 25%,var(--surface));font-size:13px;font-weight:500;text-align:center}
 </style>
 </head>
 <body>
@@ -407,7 +408,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <p class='muted'>Tap a day to plan it.</p>
 <div class='card'><h3>Habit tracker</h3><div class='scroll' id='mhab'></div></div>
 </div><div class="colB">
-<div class='card'><h3>Key dates &amp; bills</h3><div class='add'><input type='date' id='kd' aria-label='Date'><input type='text' id='kt' placeholder='e.g. Rent due, a birthday' aria-label='Label'><button class='btn' data-act='addkey'>+ Add</button></div><div class='ehint'>Press Enter to add</div><div id='keys'></div></div>
+<div class='card'><h3>Special days &amp; bills 🎉</h3><div class='add'><input type='date' id='kd' aria-label='Date'><input type='text' id='kt' placeholder='e.g. Rent due, a birthday' aria-label='Label'><button class='btn' data-act='addkey'>+ Add</button></div><div class='ehint'>Press Enter to add</div><div id='keys'></div></div>
 <div class='card'><h3>Monthly checklist</h3><div class='add'><input type='text' id='mi' placeholder='e.g. Pay the electricity bill' aria-label='Checklist item'><button class='btn' data-act='addmi'>+ Add</button></div><div class='ehint'>Press Enter to add</div><div id='mlist'></div></div>
 </div><div class="colC">
 <div class='card'><h3>Top priorities this month</h3><div id='mpri'></div></div>
@@ -419,7 +420,8 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <div class="card"><h3>Word of the year</h3><input type="text" id="yword" data-yr="word" placeholder="Growth, calm, focus…" aria-label="Word of the year"></div>
 <div class="ystats" id="ystats"></div>
 <div class="yr" id="yr"></div>
-<div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 18%,transparent)"></i>Tasks planned</span><span><i style="background:color-mix(in srgb,var(--good) 30%,transparent)"></i>All tasks done</span><span><i style="box-shadow:inset 0 -2px 0 var(--warm)"></i>Key date</span><span>Tap a day to plan it, or a month name to open it.</span></div>
+<div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 18%,transparent)"></i>Tasks planned</span><span><i style="background:color-mix(in srgb,var(--good) 30%,transparent)"></i>All tasks done</span><span><i style="box-shadow:inset 0 -2px 0 var(--warm)"></i>Special day 🎉</span><span>Tap a day to plan it, or a month name to open it.</span></div>
+<div class="card"><h3>Special days 🎉</h3><p class="note">Birthdays, trips, festivals, exams… Add them once and they show on your calendar.</p><div class="add"><input type="date" id="sdd" aria-label="Date"><input type="text" id="sdt" placeholder="e.g. Mom's birthday" aria-label="What is the special day"><button class="btn" data-act="addsd">+ Add</button></div><div class='ehint'>Pick the date, type what it is, then press Enter</div><div id="sdlist"></div></div>
 <div class="card"><h3>Goals for the year</h3><div class="add"><input type="text" id="yi" placeholder="e.g. Read 24 books, save for a trip" aria-label="Yearly goal"><button class="btn" data-act="addyi">+ Add</button></div><div class='ehint'>Press Enter to add</div><div id="ylist"></div></div>
 <div class="card"><h3>Monthly focus</h3><p class="note">One theme or big thing for each month.</p><div class="foc" id="yfoc"></div></div>
 </section>
@@ -780,6 +782,17 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
 if(a==='ptog'||a==='toggle'){var t=b.closest('.task');if(t&&!t.classList.contains('done'))burst(b)}
 else if(a==='hab'){if(!b.classList.contains('on'))burst(b)}
 else if(a==='gday'&&!b.classList.contains('on')){var g=S.goals.filter(function(x){return x.id===b.dataset.id})[0],big=false;if(g){gInit(g);big=gPct(g)<100&&Math.round((g.base||0)+(Object.keys(g.days).length+1)/g.target*100)>=100}burst(b,big)}},true);
+/* ---------- Special days on the Year page ---------- */
+function renderSD(){var el=$('#sdlist'),inp=$('#sdd');if(!el)return;var Y=String(yr),L=[];
+Object.keys(S.month).forEach(function(ym){if(ym.slice(0,4)===Y)((S.month[ym]||{}).keys||[]).forEach(function(x){L.push({ym:ym,id:x.id,d:x.d,t:x.t})})});
+L.sort(function(a,b){return a.d<b.d?-1:1});
+el.innerHTML=L.length?L.map(function(x){return `<div class='task'><span class='sdd'>${parse(x.d).toLocaleDateString(undefined,{day:'numeric',month:'short'})}</span><span class='t'>${esc(x.t)}</span><button class='x' data-act='delsd' data-ym='${x.ym}' data-id='${x.id}' aria-label='Delete'>×</button></div>`}).join(''):`<div class='empty'>No special days yet.</div>`;
+inp.min=Y+'-01-01';inp.max=Y+'-12-31';if((inp.value||'').slice(0,4)!==Y)inp.value=yr===today.getFullYear()?key(today):Y+'-01-01'}
+var _ry=renderYear;renderYear=function(){_ry();renderSD()};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+if(a==='addsd'){var d=$('#sdd').value,t=$('#sdt').value.trim();if(!d){$('#sdd').focus();return}if(!t){$('#sdt').focus();return}var ym=d.slice(0,7),o=S.month[ym]=S.month[ym]||{pri:['','','','',''],list:[],keys:[]};o.keys=o.keys||[];o.keys.push({id:uid(),d:d,t:t});$('#sdt').value=''}
+else if(a==='delsd'){var m=S.month[b.dataset.ym];if(m&&m.keys)m.keys=m.keys.filter(function(x){return x.id!==b.dataset.id})}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='sdt'){var b=document.querySelector('[data-act=addsd]');if(b)b.click()}});
 /* ---------- Roll unfinished notes over ---------- */
 function partsFor(k){var s0=sel;sel=parse(k);var P=partsOf();sel=s0;return P}
 function leftCount(k){var h=S.hours[k],n=0;if(!h||!h.parts)return 0;['morning','afternoon','evening','night'].forEach(function(b){(h.parts[b]||[]).forEach(function(x){if(!x.done)n++})});return n}
