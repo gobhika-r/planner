@@ -361,7 +361,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <g id="flowers"></g>
 </svg>
 <div class="hero-txt"><h1 id="hi">Hello!</h1><p id="hisub"></p><span id="hiname"></span></div>
-<div class="hbtns"><button class="tbtn" id="tbtn" data-act="theme" aria-label="Switch light or dark theme"></button><button class="sync" id="sync" data-act="tab" data-v="backup" aria-label="Backup and sync"><i></i><span id="synctxt">This device</span></button></div>
+<div class="hbtns"><button class="tbtn" id="tbtn" data-act="theme" aria-label="Switch light or dark theme"></button><button class="sync" id="sync" data-act="tab" data-v="backup" aria-label="Backup and sync"><i></i><span id="synctxt">Sign in</span></button></div>
 </header>
 <div class="tabs" role="tablist">
 <button data-act="tab" data-v="today">Day</button>
@@ -644,7 +644,7 @@ var m={yi:'addyi',wi:'addwi',mi:'addmi',kt:'addkey'}[e.target.id];
 if(m){var b=document.querySelector('[data-act="'+m+'"]');if(b)b.click()}});
 
 /* ---------- Backup ---------- */
-var bk={msg:'',text:'',pending:null},DL=null,LOCAL=!(window.claude&&window.claude.use);
+var bk={msg:'',text:'',pending:null},DL=null,LOCAL=!(window.claude&&window.claude.use),INAPP=/FBAN|FBAV|Instagram|Line\/|; wv\)|Snapchat|LinkedInApp/.test(navigator.userAgent);
 function backupText(){return JSON.stringify({app:'my-planner',version:1,saved:new Date().toISOString(),data:S},null,1)}
 function counts(d){var t=0,k;for(k in d.tasks||{})t+=(d.tasks[k]||[]).length;return t+' tasks, '+(d.habits||[]).length+' habits, '+(d.goals||[]).length+' goals'}
 function readBackup(txt){var o;try{o=JSON.parse(txt)}catch(e){return null}
@@ -662,7 +662,9 @@ $('#bkmsg').textContent=bk.msg;
 var ta=$('#bktxt');ta.hidden=!bk.text;if(bk.text&&ta.value!==bk.text)ta.value=bk.text;
 $('#bkfile').hidden=!(DL||LOCAL);
 var fb=SY.mode==='firebase';
-$('#acct').innerHTML=fb?(SY.user?`<p class='note'>Signed in as <b>${esc(SY.user.email||SY.user.name)}</b></p><button class='btn ghost' data-act='fbout'>Sign out</button>`:`<button class='btn' data-act='fbin'>Sign in with Google</button>`):'';
+$('#acct').innerHTML=fb?(SY.user?`<p class='note'>Signed in as <b>${esc(SY.user.email||SY.user.name)}</b></p><button class='btn ghost' data-act='fbout'>Sign out</button>`:`<button class='btn' data-act='fbin'>Sign in with Google</button>${INAPP?`<p class='note'>If sign-in does not open, tap ⋮ or the share button and choose <b>Open in Chrome</b> or <b>Open in Safari</b>, then sign in there.</p>`:''}`):'';
+var pb=null;try{pb=(SY.user||SY.mode==='claude'&&SY.on)&&localStorage.getItem('planner_before')}catch(e){}
+if(pb)$('#acct').innerHTML+=`<p class='note'>When you signed in, this device already had some planner entries. Your account's planner was kept and nothing was mixed in. The entries from this device are saved separately.</p><div class='add'><button class='btn ghost' data-act='pbsee'>Use this device's entries instead</button><button class='btn ghost' data-act='pbdrop'>Keep my account's planner</button></div>`;
 $('#bkstat').textContent=fb&&SY.user?'Syncing to your Google account':fb?'Sign in to use your planner on every device':SY.on?'Syncing to your Claude account':'Saved in this browser only';
 $('#bknote').textContent=fb&&SY.user?'Your planner is saved to your Google account and only you can see it. Sign in with the same Google account on your phone, iPad or laptop and it will be the same everywhere.':fb?'Right now your planner is saved in this browser only. Sign in with Google and it follows you to all your devices, private to you.':SY.on?'Your planner is saved to your account, so it is the same on your phone and computer when you open this page signed in. A backup file is still a good idea now and then.':'Your planner is saved in this browser. Save a backup now and then so you never lose it, and to move it to another device.'}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
@@ -674,8 +676,10 @@ else if(a==='bkfile'&&!DL&&LOCAL){var u=URL.createObjectURL(new Blob([backupText
 else if(a==='bkfile'&&DL){var d=new Date();
 DL.save({filename:'my-planner-backup-'+key(d)+'.json',data:backupText()}).then(function(){bk.msg='Backup file saved.';render()},function(){bk.msg='The file was not saved. You can use Copy backup text instead.';render()})}
 else if(a==='bkpaste'){var v=$('#bkpaste').value.trim();if(!v){$('#bkpaste').focus();return}offerRestore(v)}
+else if(a==='pbsee'){var t=null;try{t=localStorage.getItem('planner_before')}catch(err){}if(t)offerRestore(t)}
+else if(a==='pbdrop'){try{localStorage.removeItem('planner_before')}catch(err){}bk.msg='Okay, your account\'s planner is kept.';render()}
 else if(a==='bkno'){bk.pending=null;bk.msg='Restore cancelled. Nothing was changed.';render()}
-else if(a==='bkyes'&&bk.pending){var nd=bk.pending.data;bk.pending=null;
+else if(a==='bkyes'&&bk.pending){var nd=bk.pending.data;bk.pending=null;try{localStorage.removeItem('planner_before')}catch(err){}
 Object.keys(S).forEach(function(k){delete S[k]});Object.assign(S,nd);
 S.tasks=S.tasks||{};S.habits=S.habits||[];S.goals=S.goals||[];S.water=S.water||{};S.wg=S.wg||8;S.hours=S.hours||{};S.well=S.well||{};S.week=S.week||{};S.month=S.month||{};S.year=S.year||{};
 $('#bkpaste').value='';$('#bkin').value='';bk.msg='Backup restored.';save();render()}});
@@ -697,6 +701,7 @@ if(id==='core'){if(!o)return;Object.keys(S).forEach(function(f){if(BK.indexOf(f)
 if(id.slice(0,2)!=='m-')return;var ym=id.slice(2);
 BK.forEach(function(f){S[f]=S[f]||{};Object.keys(S[f]).forEach(function(k){if(k.slice(0,7)===ym)delete S[f][k]});
 if(o&&o[f])Object.keys(o[f]).forEach(function(k){S[f][k]=o[f][k]})})}
+function filled(v,k){if(k==='wg')return false;if(typeof v==='string')return v.trim()!=='';if(!v||typeof v!=='object')return !!v;return Object.keys(v).some(function(x){return filled(v[x],x)})}
 function persistPending(){try{localStorage.setItem('planner_pending',JSON.stringify(SY.pending))}catch(e){}}
 function markChanges(){var cur=toDocs(S),id;
 for(id in cur)if(cur[id]!==SY.prev[id])SY.pending[id]=1;
@@ -728,8 +733,11 @@ if(first){first=false;SY.ready=true;SY.err='';
 var cloud={};snap.docs.forEach(function(d){var x=d.data();if(x&&typeof x.j==='string')cloud[d.id]=x.j});
 var synced=localStorage.getItem('planner_synced');
 if(!snap.empty){var local=SY.prev;
+if(!synced){/* first sign-in on this device: the account's planner wins; keep what was here so it can be got back */
+if(filled(S)&&Object.keys(local).some(function(id){return cloud[id]!==local[id]})){try{localStorage.setItem('planner_before',backupText())}catch(e){}}
+SY.pending={};Object.keys(local).forEach(function(id){if(!(id in cloud)){applyDoc(id,null);changed=true}})}
 Object.keys(cloud).forEach(function(id){if(!SY.pending[id]&&cloud[id]!==local[id]){applyDoc(id,cloud[id]);changed=true}});
-if(!synced)Object.keys(local).forEach(function(id){if(!(id in cloud))SY.pending[id]=1})}
+}
 else Object.keys(SY.prev).forEach(function(id){SY.pending[id]=1});
 try{localStorage.setItem('planner_synced','1')}catch(e){}
 }else snap.docChanges().forEach(function(ch){if(ch.doc.metadata.hasPendingWrites||SY.pending[ch.doc.id])return;
@@ -747,7 +755,7 @@ return u.id().then(function(uid){if(!uid)return;attachCol(db.collection('data/us
 SY.mode=window.claude&&window.claude.use?'claude':'local';SY.user=null;
 function clearLocal(){Object.keys(S).forEach(function(k){delete S[k]});Object.assign(S,{tasks:{},habits:[],goals:[],water:{},wg:8,hours:{},well:{},week:{},month:{},year:{}});
 SY.pending={};persistPending();SY.prev=toDocs(S);
-try{localStorage.setItem('planner',JSON.stringify(S));localStorage.removeItem('planner_synced')}catch(e){}}
+try{localStorage.setItem('planner',JSON.stringify(S));localStorage.removeItem('planner_synced');localStorage.removeItem('planner_before')}catch(e){}}
 window.fbReady=function(api){SY.mode='firebase';SY.fb=api;renderSync();if(tab==='backup')render();
 api.onUser(function(u){
 if(u){var owner=localStorage.getItem('planner_owner');
