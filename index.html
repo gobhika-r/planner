@@ -331,7 +331,6 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .cstar{position:fixed;z-index:100;pointer-events:none;font-size:28px;line-height:1}
 .cf{position:fixed;z-index:99;width:9px;height:6px;border-radius:2px;pointer-events:none}
 @media(max-width:560px){.buddy{width:54px;height:54px}.plant{width:44px;height:62px}.head{gap:10px;flex-wrap:wrap}.htxt{flex-basis:calc(100% - 64px)}.head .ring{margin-left:auto}}
-@media (prefers-reduced-motion:reduce){.buddy svg,.buddy *,.plant *{animation:none!important}}
 .htxt{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}.head .bubble{margin-top:0}
 .head h2{font-size:26px}
 @media(min-width:1000px){main{max-width:none;padding:24px clamp(24px,3vw,56px) 56px}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.colA{grid-row:span 2}.part{min-height:230px}.head{padding:16px 24px}}
@@ -773,7 +772,7 @@ var nm='';try{nm=localStorage.getItem('planner_name')||''}catch(e){}
 var msg=!isT?'Planning ahead? Nice! ✨':p>=100?'You did everything today! 🌟':p>=50?'Halfway there, keep going! 🚀':pt==='morning'?"Good morning! Let's make today lovely ✨":pt==='afternoon'?'Keep going, you are doing great! 💪':pt==='evening'?'Nice work today. Time to slow down 🌇':'Sleep well, see you tomorrow 🌙';
 $('#bubble').textContent=msg;
 }
-function burst(el,big){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,C=['#F2542D','#FFB020','#1E9BFF','#FF5FA2','#FFD23F','#45B6FF'],n=big?44:16;
+function burst(el,big){if(!el)return;var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,C=['#F2542D','#FFB020','#1E9BFF','#FF5FA2','#FFD23F','#45B6FF'],n=big?44:16;
 function mk(cls,txt){var d=document.createElement('div');d.className=cls;if(txt)d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);return d}
 var s=mk('cstar','⭐');if(big)s.style.fontSize='44px';s.animate([{transform:'translate(-50%,-50%) scale(0) rotate(0)',opacity:1},{transform:'translate(-50%,-150%) scale(1.5) rotate(160deg)',opacity:1,offset:.5},{transform:'translate(-50%,-240%) scale(.6) rotate(320deg)',opacity:0}],{duration:big?1300:900,easing:'ease-out'}).onfinish=function(){s.remove()};
 for(var i=0;i<n;i++){(function(){var c=mk('cf');c.style.background=C[i%C.length];var ang=Math.random()*Math.PI*2,dist=(big?90:45)+Math.random()*(big?140:60),dx=Math.cos(ang)*dist,dy=Math.sin(ang)*dist-30;
