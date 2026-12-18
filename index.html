@@ -337,6 +337,11 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 @media(min-width:1000px){main{max-width:none;padding:24px clamp(24px,3vw,56px) 56px}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.colA{grid-row:span 2}.part{min-height:230px}.head{padding:16px 24px}}
 @media(min-width:1300px){.cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.colA{grid-row:auto}}
 @media(max-width:560px){.head{flex-wrap:nowrap}.htxt{flex:1 1 0}.head h2{font-size:22px}.head .ring{margin-left:0}}
+.ehint{font-size:12px;color:var(--muted);margin-top:6px;opacity:.85}
+.btn.sm{padding:7px 14px;font-size:14px}
+.rollbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--warm) 20%,var(--surface));font-size:14px}
+.rollout{display:flex;justify-content:flex-end;margin-top:8px}
+.grid button.on{background:var(--ink);color:var(--surface)}
 </style>
 </head>
 <body>
@@ -374,7 +379,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 </div>
 <div class="cols"><div class="colA">
 <div class="card" id="list" hidden></div>
-<div class='card'><div class='row'><h3>Plan your day</h3><span class='muted' style='font-size:13px'>Up to 6 in each</span></div><div class='parts' id='hours'></div></div>
+<div class='card'><div class='row'><h3>Plan your day</h3><span class='muted' style='font-size:13px'>Up to 6 in each</span></div><div id='roll'></div><div class='parts' id='hours'></div></div>
 </div><div class="colB">
 <div class='card' id='dhab'></div>
 <div id='wwater'></div>
@@ -389,7 +394,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <div class='cal-head'><button class='btn' data-act='shiftwk' data-n='-7' aria-label='Previous week'>‹</button><h2 id='wtitle'></h2><button class='btn' data-act='shiftwk' data-n='7' aria-label='Next week'>›</button></div>
 <div class='card'><h3>Weekly top 3</h3><div id='wtop'></div></div>
 <div class='wgrid' id='wgrid'></div>
-<div class='card'><h3>Running to-do list</h3><div class='add'><input type='text' id='wi' placeholder='Add to this week' aria-label='Weekly to-do'><button class='btn' data-act='addwi'>Add</button></div><div id='wl'></div></div>
+<div class='card'><h3>Running to-do list</h3><div class='add'><input type='text' id='wi' placeholder='e.g. Book the dentist' aria-label='Weekly to-do'><button class='btn' data-act='addwi'>+ Add</button></div><div class='ehint'>Press Enter to add</div><div id='wl'></div></div>
 <div class='card'><h3>Next week &amp; notes</h3><textarea id='wn' data-wk='notes' rows='4' aria-label='Next week and notes'></textarea></div>
 </section>
 
@@ -400,12 +405,13 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <div class="grid" id="grid"></div>
 </div>
 <p class='muted'>Tap a day to plan it.</p>
-</div><div class="colB">
-<div class='card'><h3>Key dates &amp; bills</h3><div class='add'><input type='date' id='kd' aria-label='Date'><input type='text' id='kt' placeholder='Rent due, birthday…' aria-label='Label'><button class='btn' data-act='addkey'>Add</button></div><div id='keys'></div></div>
-<div class='card'><h3>Top priorities this month</h3><div id='mpri'></div></div>
-<div class='card'><h3>Monthly checklist</h3><div class='add'><input type='text' id='mi' placeholder='Add a checklist item' aria-label='Checklist item'><button class='btn' data-act='addmi'>Add</button></div><div id='mlist'></div></div>
-</div></div>
 <div class='card'><h3>Habit tracker</h3><div class='scroll' id='mhab'></div></div>
+</div><div class="colB">
+<div class='card'><h3>Key dates &amp; bills</h3><div class='add'><input type='date' id='kd' aria-label='Date'><input type='text' id='kt' placeholder='e.g. Rent due, a birthday' aria-label='Label'><button class='btn' data-act='addkey'>+ Add</button></div><div class='ehint'>Press Enter to add</div><div id='keys'></div></div>
+<div class='card'><h3>Monthly checklist</h3><div class='add'><input type='text' id='mi' placeholder='e.g. Pay the electricity bill' aria-label='Checklist item'><button class='btn' data-act='addmi'>+ Add</button></div><div class='ehint'>Press Enter to add</div><div id='mlist'></div></div>
+</div><div class="colC">
+<div class='card'><h3>Top priorities this month</h3><div id='mpri'></div></div>
+</div></div>
 </section>
 
 <section id="v-year" hidden>
@@ -414,7 +420,7 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <div class="ystats" id="ystats"></div>
 <div class="yr" id="yr"></div>
 <div class="legend"><span><i style="background:color-mix(in srgb,var(--accent) 18%,transparent)"></i>Tasks planned</span><span><i style="background:color-mix(in srgb,var(--good) 30%,transparent)"></i>All tasks done</span><span><i style="box-shadow:inset 0 -2px 0 var(--warm)"></i>Key date</span><span>Tap a day to plan it, or a month name to open it.</span></div>
-<div class="card"><h3>Goals for the year</h3><div class="add"><input type="text" id="yi" placeholder="Read 24 books, save for a trip…" aria-label="Yearly goal"><button class="btn" data-act="addyi">Add</button></div><div id="ylist"></div></div>
+<div class="card"><h3>Goals for the year</h3><div class="add"><input type="text" id="yi" placeholder="e.g. Read 24 books, save for a trip" aria-label="Yearly goal"><button class="btn" data-act="addyi">+ Add</button></div><div class='ehint'>Press Enter to add</div><div id="ylist"></div></div>
 <div class="card"><h3>Monthly focus</h3><p class="note">One theme or big thing for each month.</p><div class="foc" id="yfoc"></div></div>
 </section>
 
@@ -431,10 +437,10 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 <h2>Water</h2>
 <div class="card water-card"><div class="stage" id="stage"><svg class="blob" viewBox="0 0 200 210" aria-hidden="true"><path class="b2" d="M150 12c22 4 40 22 36 44s-26 28-44 20-24-26-18-42 12-24 26-22z"/><path class="b1" d="M44 40C80 10 150 30 170 74s16 98-22 120-104 16-128-24S8 70 44 40z"/><circle cx="28" cy="60" r="3"/><circle cx="168" cy="140" r="2.5"/><circle cx="60" cy="22" r="2"/><circle cx="182" cy="96" r="2"/></svg><div class="spark" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="cup" id="cup" data-m="0"><div class="water" id="wat"></div><svg class="face" viewBox="0 0 64 36" aria-hidden="true"><path class="s0" d="M10 12q5 4 10 0M44 12q5 4 10 0"/><circle class="s1 ey" cx="15" cy="11" r="4"/><circle class="s1 ey" cx="49" cy="11" r="4"/><path class="s3" d="M9 13q6-9 12 0M43 13q6-9 12 0"/><ellipse class="bl" cx="6" cy="22" rx="5" ry="3"/><ellipse class="bl" cx="58" cy="22" rx="5" ry="3"/><path class="m0" d="M28 24h8"/><path class="m1" d="M26 21q6 5 12 0"/><path class="m2" d="M24 20q8 9 16 0"/><path class="s3 mo" d="M22 19q10 1 20 0q-2 13-10 13t-10-13z"/></svg><span class="zz">z</span></div><svg class="jug" viewBox="0 0 84 72" aria-hidden="true"><path class="hd" d="M66 18c14-2 18 10 14 20s-10 14-16 14"/><path class="gl" d="M4 16 16 8h44c4 0 6 4 6 8l-4 46c0 5-4 8-9 8H25c-5 0-9-3-9-8L14 24z"/><path class="wt" d="M15 34h50l-3 28c0 4-3 6-7 6H26c-4 0-7-2-8-6z"/><path class="sh" d="M22 22h5l-1 30h-4z"/></svg><div class="stream"></div><div class="splash" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div><div class="wside"><h3 id="wtxt"></h3><div class="wdots" id="wdots" aria-hidden="true"></div><div class="muted" id="wsub"></div><div class="add"><button class="btn" data-act="drink" data-n="1">I drank water</button><button class="btn ghost" data-act="drink" data-n="-1">Undo</button></div><div class="muted">Daily goal: <button class="x" data-act="wgoal" data-n="-1" aria-label="Lower goal">−</button><b id="wg"></b><button class="x" data-act="wgoal" data-n="1" aria-label="Raise goal">+</button> glasses</div></div></div>
 <h2 style="margin-top:22px">Habits</h2>
-<div class="card"><div class="add"><input type="text" id="hin" placeholder="New habit, like “Drink water”" aria-label="Habit"><button class="btn" data-act="addhabit">Add habit</button></div></div>
+<div class="card"><div class="add"><input type="text" id="hin" placeholder="e.g. Drink water after waking up" aria-label="Habit"><button class="btn" data-act="addhabit">+ Add</button></div><div class='ehint'>Press Enter to add</div></div>
 <div id="habits"></div>
 <h2 style="margin-top:22px">Goals</h2>
-<div class="card"><div class="add"><input type="text" id="gin" placeholder="New goal, like “Finish CMA syllabus”" aria-label="Goal"><button class="btn" data-act="addgoal">Add goal</button></div></div>
+<div class="card"><div class="add"><input type="text" id="gin" placeholder="e.g. Read 12 books" aria-label="Goal"><button class="btn" data-act="addgoal">+ Add</button></div><div class='ehint'>Press Enter to add</div></div>
 <div id="goals"></div>
 </section>
 </main>
@@ -555,7 +561,7 @@ var t=(S.tasks[key(sel)]||[]).slice().sort(function(a,b){return (a.time||'99:99'
 function row(x){return `<div class='task${x.done?' done':''}${x.id===p?' pop':''}'><button class='chk' data-act='toggle' data-id='${x.id}' aria-label='Mark done'>${CK}</button><span class='t'>${esc(x.t)}</span>${x.time?`<span class='time'>${x.time}</span>`:''}<button class='x' data-act='deltask' data-id='${x.id}' aria-label='Delete task'>×</button></div>`}
 var m=t.filter(function(x){return x.must}),o=t.filter(function(x){return !x.must});
 $('#list').hidden=!t.length;$('#list').innerHTML=t.length?(m.length?`<h3>Must-do</h3>${m.map(row).join('')}`:'')+(o.length?`<h3${m.length?` style='margin-top:14px'`:''}>More to-dos</h3>${o.map(row).join('')}`:''):`<div class='empty'>Nothing planned for this day. Add your first task above.</div>`;
-renderParts();renderDayHabits();renderBuddy();
+renderParts();renderDayHabits();renderBuddy();renderRoll();
 var w=wd(),M=[['b','Breakfast'],['l','Lunch'],['d','Dinner']],E=['😞','🙁','😐','🙂','😄'];
 var MO=[[5,'😄','Great','#FFB020'],[6,'🤩','Excited','#FF5FA2'],[12,'🥰','Loved','#FF4F6D'],[4,'🙂','Good','#00B4D8'],[7,'😌','Calm','#45B6FF'],[13,'💪','Strong','#FF7A55'],[3,'😐','Okay','#A0A6B8'],[8,'😴','Tired','#7C8CFF'],[2,'🙁','Meh','#8FA3B8'],[11,'😟','Worried','#F2A541'],[9,'😢','Sad','#4C8DFF'],[10,'😠','Angry','#E8453C'],[1,'😞','Low','#6B7A99'],[14,'🤒','Unwell','#FF9F1C']];
 $('#well').innerHTML=`<h3>How are you feeling? 💛</h3><div class='moods'>${MO.map(function(x){return `<button class='${w.mood===x[0]?'on':''}' style='--mc:${x[3]}' data-act='mood' data-n='${x[0]}' aria-pressed='${w.mood===x[0]}'><span>${x[1]}</span>${x[2]}</button>`}).join('')}</div>`;
@@ -774,6 +780,18 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
 if(a==='ptog'||a==='toggle'){var t=b.closest('.task');if(t&&!t.classList.contains('done'))burst(b)}
 else if(a==='hab'){if(!b.classList.contains('on'))burst(b)}
 else if(a==='gday'&&!b.classList.contains('on')){var g=S.goals.filter(function(x){return x.id===b.dataset.id})[0],big=false;if(g){gInit(g);big=gPct(g)<100&&Math.round((g.base||0)+(Object.keys(g.days).length+1)/g.target*100)>=100}burst(b,big)}},true);
+/* ---------- Roll unfinished notes over ---------- */
+function partsFor(k){var s0=sel;sel=parse(k);var P=partsOf();sel=s0;return P}
+function leftCount(k){var h=S.hours[k],n=0;if(!h||!h.parts)return 0;['morning','afternoon','evening','night'].forEach(function(b){(h.parts[b]||[]).forEach(function(x){if(!x.done)n++})});return n}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x}
+function moveLeft(fk,tk){var B=['morning','afternoon','evening','night'],P1=partsFor(fk),P2=partsFor(tk),n=0;
+B.forEach(function(b){var keep=[];P1[b].forEach(function(x){if(x.done){keep.push(x);return}var t=P2[b].length<6?b:B.filter(function(q){return P2[q].length<6})[0];if(!t){keep.push(x);return}P2[t].push({id:uid(),t:x.t,done:false});n++});P1[b]=keep});return n}
+function renderRoll(){var el=$('#roll');if(!el)return;var k=key(sel),isT=k===key(today),yk=key(addDays(today,-1)),ny=isT?leftCount(yk):0,n=leftCount(k),h='';
+if(ny)h+=`<div class='rollbar'>🌅 ${ny} unfinished ${ny===1?'note':'notes'} from yesterday. <button class='btn sm' data-act='rollin'>Bring ${ny===1?'it':'them'} here</button></div>`;
+if(n)h+=`<div class='rollout'><button class='btn ghost sm' data-act='rollout'>Move ${n} unfinished to tomorrow ➡</button></div>`;
+el.innerHTML=h}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act;
+if(a==='rollout')moveLeft(key(sel),key(addDays(sel,1)));else if(a==='rollin')moveLeft(key(addDays(today,-1)),key(today))},true);
 /* ---------- Back to today button ---------- */
 (function(){var tb=document.createElement('button');tb.id='gotoday';tb.className='gotoday';tb.dataset.act='gotoday';tb.hidden=true;tb.innerHTML='<span>📍</span> Today';tb.setAttribute('aria-label','Go back to today');document.body.appendChild(tb)})();
 function wkStart(d){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return key(m)}
