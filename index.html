@@ -332,6 +332,11 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 .cf{position:fixed;z-index:99;width:9px;height:6px;border-radius:2px;pointer-events:none}
 @media(max-width:560px){.buddy{width:54px;height:54px}.plant{width:44px;height:62px}.head{gap:10px;flex-wrap:wrap}.htxt{flex-basis:calc(100% - 64px)}.head .ring{margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.buddy svg,.buddy *,.plant *{animation:none!important}}
+.htxt{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px}.head .bubble{margin-top:0}
+.head h2{font-size:26px}
+@media(min-width:1000px){main{max-width:none;padding:24px clamp(24px,3vw,56px) 56px}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.colA{grid-row:span 2}.part{min-height:230px}.head{padding:16px 24px}}
+@media(min-width:1300px){.cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr)}.colA{grid-row:auto}}
+@media(max-width:560px){.head{flex-wrap:nowrap}.htxt{flex:1 1 0}.head h2{font-size:22px}.head .ring{margin-left:0}}
 </style>
 </head>
 <body>
@@ -363,18 +368,19 @@ input[type=text]:focus,input[type=time]:focus,input[type=date]:focus,textarea:fo
 
 <section id="v-today">
 <div class="week" id="week"></div>
-<div class="cols"><div class="colA">
 <div class="card head">
-<div class="buddy" id="buddy" aria-hidden="true"></div><div class="htxt"><h2 id="title"></h2><div class="muted" id="sub"></div><div class="bubble" id="bubble"></div></div><div class="plant" id="plant" role="img" aria-label="Your plant"></div>
+<div class="buddy" id="buddy" aria-hidden="true"></div><div class="htxt"><div><h2 id="title"></h2><div class="muted" id="sub"></div></div><div class="bubble" id="bubble"></div></div>
 <div class="ring"><svg width="84" height="84" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" stroke="var(--line)"/><circle id="rbar" cx="42" cy="42" r="34"/></svg><span id="rtxt">0%</span></div>
 </div>
+<div class="cols"><div class="colA">
 <div class="card" id="list" hidden></div>
 <div class='card'><div class='row'><h3>Plan your day</h3><span class='muted' style='font-size:13px'>Up to 6 in each</span></div><div class='parts' id='hours'></div></div>
-<div id='wwater'></div>
 </div><div class="colB">
-<div class='sleepbox' id='sleep'></div>
-<div class='card' id='well'></div>
 <div class='card' id='dhab'></div>
+<div id='wwater'></div>
+</div><div class="colC">
+<div class='card' id='well'></div>
+<div class='sleepbox' id='sleep'></div>
 <div class='card' id='notes'></div>
 </div></div>
 </section>
@@ -461,7 +467,7 @@ for(var i=0;i<7;i++){var d=new Date(start);d.setDate(start.getDate()+i);var k=ke
 w+='<button data-act="day" data-d="'+k+'" class="'+(k===sk?"on ":"")+(tasksOf(k).length?"has":"")+'"><span>'+WD[i]+'</span><b>'+d.getDate()+'</b><span class="dot"></span></button>'}
 $("#week").innerHTML=w;
 $("#title").textContent=key(sel)===key(today)?"Today":sel.toLocaleDateString(undefined,{weekday:"long"});
-$("#sub").textContent=sel.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
+$("#sub").textContent=key(sel)===key(today)?"":sel.toLocaleDateString(undefined,{day:"numeric",month:"long",year:"numeric"});
 var t=tasksOf(sk).slice().sort(function(a,b){return (a.time||"99:99")<(b.time||"99:99")?-1:1});
 var done=t.filter(function(x){return x.done}).length,pct=t.length?Math.round(done/t.length*100):0;
 $("#rbar").style.strokeDashoffset=213.6*(1-pct/100);
@@ -756,15 +762,9 @@ var c=moon?'#FFE98A':'#FFC93C',face=`<ellipse class='eye' cx='32' cy='38' rx='2.
 var rays='';if(!moon)for(var i=0;i<8;i++){var a=i*Math.PI/4;rays+=`<line x1='${(40+29*Math.cos(a)).toFixed(1)}' y1='${(40+29*Math.sin(a)).toFixed(1)}' x2='${(40+35*Math.cos(a)).toFixed(1)}' y2='${(40+35*Math.sin(a)).toFixed(1)}'/>`}
 $('#buddy').innerHTML=`<svg viewBox='0 0 80 80'>${moon?`<g class='tw'><path d='M10 14l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z' fill='#FFE98A'/></g><g class='tw' style='animation-delay:1s'><path d='M70 62l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z' fill='#FFE98A'/></g>`:`<g class='rays2' stroke='${c}' stroke-width='4' stroke-linecap='round'>${rays}</g>`}<path class='arm' d='M59 52q8-4 11-13' stroke='${c}' stroke-width='5' fill='none' stroke-linecap='round'/><circle cx='40' cy='40' r='23' fill='${c}'/>${moon?`<circle cx='30' cy='28' r='3' fill='#F2D56A'/><circle cx='51' cy='31' r='2' fill='#F2D56A'/>`:''}${face}</svg>`;
 var nm='';try{nm=localStorage.getItem('planner_name')||''}catch(e){}
-var msg=!isT?'Planning ahead? Nice! ✨':p>=100?'You did everything today! 🌟':p>=50?'Look at your plant grow! 🌿':pt==='morning'?"Good morning! Let's grow your plant 🌱":pt==='afternoon'?'Keep going, you are doing great! 💪':pt==='evening'?'Nice work today. Time to slow down 🌇':'Sleep well, see you tomorrow 🌙';
+var msg=!isT?'Planning ahead? Nice! ✨':p>=100?'You did everything today! 🌟':p>=50?'Halfway there, keep going! 🚀':pt==='morning'?"Good morning! Let's make today lovely ✨":pt==='afternoon'?'Keep going, you are doing great! 💪':pt==='evening'?'Nice work today. Time to slow down 🌇':'Sleep well, see you tomorrow 🌙';
 $('#bubble').textContent=msg;
-var h=6+p*.42,top=62-h,lv='';
-if(p>=20)lv+=`<ellipse cx='23' cy='${(62-h*.35).toFixed(1)}' rx='7' ry='3.6' transform='rotate(-30 23 ${(62-h*.35).toFixed(1)})' fill='#6CC24A'/>`;
-if(p>=45)lv+=`<ellipse cx='37' cy='${(62-h*.6).toFixed(1)}' rx='7' ry='3.6' transform='rotate(30 37 ${(62-h*.6).toFixed(1)})' fill='#7BD155'/>`;
-if(p>=70)lv+=`<ellipse cx='23' cy='${(62-h*.82).toFixed(1)}' rx='6' ry='3.2' transform='rotate(-30 23 ${(62-h*.82).toFixed(1)})' fill='#6CC24A'/>`;
-var top_=p>=100?`<g class='flw'>${[0,72,144,216,288].map(function(a){var r=a*Math.PI/180;return `<circle cx='${(30+6*Math.cos(r)).toFixed(1)}' cy='${(top+6*Math.sin(r)).toFixed(1)}' r='4.6' fill='#FF5FA2'/>`}).join('')}<circle cx='30' cy='${top}' r='3.6' fill='#FFC93C'/></g>`:`<ellipse cx='26' cy='${top+1}' rx='5' ry='2.6' transform='rotate(-25 26 ${top+1})' fill='#7BD155'/><ellipse cx='34' cy='${top+1}' rx='5' ry='2.6' transform='rotate(25 34 ${top+1})' fill='#6CC24A'/>`;
-$('#plant').innerHTML=`<svg viewBox='0 0 60 84'><g class='stemg'><line x1='30' y1='62' x2='30' y2='${top}' stroke='#5DAA3F' stroke-width='3' stroke-linecap='round'/>${lv}${top_}</g><path d='M14 62h32l-4 20H18z' fill='var(--accent)'/><rect x='11' y='58' width='38' height='7' rx='3.5' fill='var(--warm)'/></svg>`;
-$('#plant').title=p+'% of today done';$('#plant').setAttribute('aria-label','Your plant: '+p+'% of today done')}
+}
 function burst(el,big){if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,C=['#F2542D','#FFB020','#1E9BFF','#FF5FA2','#FFD23F','#45B6FF'],n=big?44:16;
 function mk(cls,txt){var d=document.createElement('div');d.className=cls;if(txt)d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);return d}
 var s=mk('cstar','⭐');if(big)s.style.fontSize='44px';s.animate([{transform:'translate(-50%,-50%) scale(0) rotate(0)',opacity:1},{transform:'translate(-50%,-150%) scale(1.5) rotate(160deg)',opacity:1,offset:.5},{transform:'translate(-50%,-240%) scale(.6) rotate(320deg)',opacity:0}],{duration:big?1300:900,easing:'ease-out'}).onfinish=function(){s.remove()};
